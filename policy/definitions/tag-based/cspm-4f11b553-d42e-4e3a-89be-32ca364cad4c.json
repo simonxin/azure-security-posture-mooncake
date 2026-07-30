@@ -1,0 +1,48 @@
+{
+  "properties": {
+    "description": "[MDC Replacement] It is recommended to designate up to 3 subscription owners in order to reduce the potential for breach by a compromised owner.\n\nOriginal Assessment GUID: 6f90a6d6-d4d6-0794-0ec1-98fa77878c2e\nTag dependency: MDC_A_maximum_of_3_owners_should_be_designated_for_you_status\nRequires companion automation to update tag value.",
+    "policyRule": {
+      "then": {
+        "effect": "[parameters('effect')]"
+      },
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Resources/subscriptions"
+          },
+          {
+            "anyOf": [
+              {
+                "field": "tags['MDC_A_maximum_of_3_owners_should_be_designated_for_you_status']",
+                "exists": "false"
+              },
+              {
+                "field": "tags['MDC_A_maximum_of_3_owners_should_be_designated_for_you_status']",
+                "notEquals": "Healthy"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "policyType": "Custom",
+    "displayName": "CSPM - A maximum of 3 owners should be designated for your subscription",
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Enable or disable the execution of the policy"
+        },
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      }
+    },
+    "mode": "All"
+  },
+  "name": "cspm-4f11b553-d42e-4e3a-89be-32ca364cad4c"
+}

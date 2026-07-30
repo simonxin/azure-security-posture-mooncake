@@ -1,0 +1,968 @@
+[
+  {
+    "PolicyId": "0564d078-92f5-4f97-8398-b9f58a51f70b",
+    "Description": "Private endpoint connections enforce secure communication by enabling private connectivity to Azure Database for PostgreSQL. Configure a private endpoint connection to enable access to traffic coming only from known networks and prevent access from all other IP addresses, including within Azure.",
+    "Severity": "Medium",
+    "Remediation": "Enable private endpoint: 1. Navigate to PostgreSQL server > Networking > Private endpoint connections. 2. Click +Private endpoint. 3. Configure VNet/subnet. 4. Approve."
+  },
+  {
+    "PolicyId": "057ef27e-665e-4328-8ea3-04b3122bd9fb",
+    "Description": "Audit enabling of resource logs. This enables you to recreate activity trails to use for investigation purposes; when a security incident occurs or when your network is compromised",
+    "Severity": "Low",
+    "Remediation": "1. Navigate to Data Lake Store > Diagnostic settings. 2. +Add diagnostic setting. 3. Select log categories and destination. 4. Retain >= 1 year."
+  },
+  {
+    "PolicyId": "0ec47710-77ff-4a3d-9181-6aa50af424d0",
+    "Description": "Azure Database for MariaDB allows you to choose the redundancy option for your database server. It can be set to a geo-redundant backup storage in which the data is not only stored within the region in which your server is hosted, but is also replicated to a paired region to provide recovery option in case of a region failure. Configuring geo-redundant storage for backup is only allowed during server create.",
+    "Severity": "Low",
+    "Remediation": "Geo-redundant backup is set at server creation only. Create new MariaDB server with geo-redundant backup."
+  },
+  {
+    "PolicyId": "1604f626-4d8d-4124-8bb8-b1e5f95562de",
+    "Description": "Azure Private Link lets you connect your virtual network to Azure services without a public IP address at the source or destination. The Private Link platform handles the connectivity between the consumer and services over the Azure backbone network. By mapping private endpoints to your storage account, data leakage risks are reduced. Learn more about private links at - https://aka.ms/azureprivatelinkoverview",
+    "Severity": "Medium",
+    "Remediation": "1. Navigate to storage account > Networking > Private endpoint connections. 2. +Private endpoint. 3. Select sub-resource. 4. Configure VNet/subnet."
+  },
+  {
+    "PolicyId": "17f4b1cc-c55c-4d94-b1f9-2978f6ac2957",
+    "Description": "Container image vulnerability assessment scans your registry for commonly known vulnerabilities (CVEs) and provides a detailed vulnerability report for each image. This recommendation provides visibility to vulnerable images currently running in your Kubernetes clusters. Remediating vulnerabilities in container images that are currently running is key to improving your security posture, significantly reducing the attack surface for your containerized workloads.",
+    "Severity": "High",
+    "Remediation": "1. Review vulnerability scan results. 2. Patch/rebuild images with updated base layers. 3. Re-push to registry. 4. Redeploy containers."
+  },
+  {
+    "PolicyId": "18ac0011-fb88-42b6-a025-b33b6f0d2cb3",
+    "Description": "Azure Private Link lets you connect your virtual network to Azure services without a public IP address at the source or destination. The Private Link platform handles the connectivity between the consumer and services over the Azure backbone network. By mapping private endpoints to your storage account, data leakage risks are reduced. Learn more about private links at - https://aka.ms/azureprivatelinkoverview. Storage accounts in resource groups managed by ARO are excluded from evaluation.",
+    "Severity": "Medium",
+    "Remediation": "1. Navigate to storage account > Networking > Private endpoint connections. 2. +Private endpoint. 3. Select sub-resource. 4. Configure VNet/subnet."
+  },
+  {
+    "PolicyId": "18adea5e-f416-4d0f-8aa8-d24321e3e274",
+    "Description": "Use customer-managed keys to manage the encryption at rest of your PostgreSQL servers. By default, the data is encrypted at rest with service-managed keys, but customer-managed keys are commonly required to meet regulatory compliance standards. Customer-managed keys enable the data to be encrypted with an Azure Key Vault key created and owned by you. You have full control and responsibility for the key lifecycle, including rotation and management.",
+    "Severity": "Low",
+    "Remediation": "1. Create Key Vault + key. 2. PostgreSQL server > Data encryption. 3. Select CMK. 4. Select Key Vault and key. 5. Save."
+  },
+  {
+    "PolicyId": "19dd1db6-f442-49cf-a838-b0786b4401ef",
+    "Description": "Client certificates allow for the app to request a certificate for incoming requests. Only clients that have a valid certificate will be able to reach the app. This policy applies to apps with Http version set to 1.1.",
+    "Severity": "Medium",
+    "Remediation": "1. App Service > Configuration > General settings. 2. Set Client certificate mode = Require. 3. Save."
+  },
+  {
+    "PolicyId": "1f905d99-2ab7-462c-a6b0-f709acca6c8f",
+    "Description": "Use customer-managed keys to manage the encryption at rest of your Azure Cosmos DB. By default, the data is encrypted at rest with service-managed keys, but customer-managed keys are commonly required to meet regulatory compliance standards. Customer-managed keys enable the data to be encrypted with an Azure Key Vault key created and owned by you. You have full control and responsibility for the key lifecycle, including rotation and management. Learn more at https://aka.ms/cosmosdb-cmk.",
+    "Severity": "Low",
+    "Remediation": "1. Create Key Vault with soft-delete+purge protection. 2. Create key. 3. Grant Cosmos DB access. 4. Create new account with CMK."
+  },
+  {
+    "PolicyId": "2393d2cf-a342-44cd-a2e2-fe0188fd1234",
+    "Description": "Azure Private Link lets you connect your virtual network to Azure services without a public IP address at the source or destination. The private link platform handles the connectivity between the consumer and services over the Azure backbone network. By mapping private endpoints to your Azure SignalR Service resource instead of the entire service, you'll reduce your data leakage risks. Learn more about private links at: https://aka.ms/asrs/privatelink.",
+    "Severity": "Medium",
+    "Remediation": "1. SignalR > Networking > Private endpoint connections. 2. +Private endpoint. 3. Configure VNet/subnet. 4. Approve."
+  },
+  {
+    "PolicyId": "3bc8a0d5-38e0-4a3d-a657-2cb64468fc34",
+    "Description": "Audit MySQL flexible servers without Advanced Data Security",
+    "Severity": "High",
+    "Remediation": "1. MySQL flexible server > Security > Microsoft Defender for Cloud. 2. Enable the plan."
+  },
+  {
+    "PolicyId": "3c666974-e9ec-4a02-a747-52f851bf88a7",
+    "Description": "Azure Security Center has identified that some of your subnets aren't protected with a next generation firewall. Protect your subnets from potential threats by restricting access to them with Azure Firewall or a supported next generation firewall",
+    "Severity": "Medium",
+    "Remediation": "1. Deploy Azure Firewall. 2. Create route table 0.0.0.0/0 -> Firewall IP. 3. Associate with subnets."
+  },
+  {
+    "PolicyId": "45e05259-1eb5-4f70-9574-baf73e9d219b",
+    "Description": "Azure Private Link lets you connect your virtual network to Azure services without a public IP address at the source or destination. The Private Link platform handles the connectivity between the consumer and services over the Azure backbone network. By mapping private endpoints to Azure Machine Learning workspaces, data leakage risks are reduced. Learn more about private links at: https://docs.microsoft.com/azure/machine-learning/how-to-configure-private-link.",
+    "Severity": "Medium",
+    "Remediation": "1. ML workspace > Networking. 2. Set Private endpoint. 3. Add endpoint. 4. Disable public access."
+  },
+  {
+    "PolicyId": "48af4db5-9b8b-401c-8e74-076be876a430",
+    "Description": "Azure Database for PostgreSQL allows you to choose the redundancy option for your database server. It can be set to a geo-redundant backup storage in which the data is not only stored within the region in which your server is hosted, but is also replicated to a paired region to provide recovery option in case of a region failure. Configuring geo-redundant storage for backup is only allowed during server create.",
+    "Severity": "Low",
+    "Remediation": "Set at server creation only. Create new PostgreSQL server with geo-redundant backup."
+  },
+  {
+    "PolicyId": "67121cc7-ff39-4ab8-b7e3-95b84dab487d",
+    "Description": "Using customer-managed keys to encrypt data at rest provides more control over the key lifecycle, including rotation and management. This is particularly relevant for organizations with related compliance requirements. This is not assessed by default and should only be applied when required by compliance or restrictive policy requirements. If not enabled, the data will be encrypted using platform-managed keys. To implement this, update the 'Effect' parameter in the Security Policy for the applicable scope.",
+    "Severity": "Low",
+    "Remediation": "1. Create Key Vault + key. 2. AI Services > Encryption. 3. Select CMK. 4. Select vault/key. 5. Save."
+  },
+  {
+    "PolicyId": "6ba6d016-e7c3-4842-b8f2-4992ebc0d72d",
+    "Description": "SQL vulnerability assessment scans your database for security vulnerabilities, and exposes any deviations from best practices such as misconfigurations, excessive permissions, and unprotected sensitive data. Resolving the vulnerabilities found can greatly improve your database security posture.",
+    "Severity": "High",
+    "Remediation": "1. Review VA scan results. 2. Apply recommended configs. 3. Patch SQL Server. 4. Re-run assessment."
+  },
+  {
+    "PolicyId": "7803067c-7d34-46e3-8c79-0ca68fc4036d",
+    "Description": "Private endpoints lets you connect your virtual network to Azure services without a public IP address at the source or destination. By mapping private endpoints to your Azure Cache for Redis instances, data leakage risks are reduced. Learn more at: https://docs.microsoft.com/azure/azure-cache-for-redis/cache-private-link.",
+    "Severity": "Medium",
+    "Remediation": "1. Redis Cache > Private endpoint connections. 2. +Private endpoint. 3. Configure VNet/subnet/DNS. 4. Disable public access."
+  },
+  {
+    "PolicyId": "82339799-d096-41ae-8538-b108becf0970",
+    "Description": "Azure Database for MySQL allows you to choose the redundancy option for your database server. It can be set to a geo-redundant backup storage in which the data is not only stored within the region in which your server is hosted, but is also replicated to a paired region to provide recovery option in case of a region failure. Configuring geo-redundant storage for backup is only allowed during server create.",
+    "Severity": "Low",
+    "Remediation": "Set at server creation only. Create new MySQL server with geo-redundant backup."
+  },
+  {
+    "PolicyId": "9830b652-8523-49cc-b1b3-e17dce1127ca",
+    "Description": "Azure Private Link lets you connect your virtual network to Azure services without a public IP address at the source or destination. The Private Link platform handles the connectivity between the consumer and services over the Azure backbone network. By mapping private endpoints to your Event Grid domain instead of the entire service, you'll also be protected against data leakage risks. Learn more at: https://aka.ms/privateendpoints.",
+    "Severity": "Medium",
+    "Remediation": "1. Event Grid domain > Networking > Private endpoint connections. 2. +Private endpoint. 3. Configure VNet/subnet. 4. Disable public access."
+  },
+  {
+    "PolicyId": "a7aca53f-2ed4-4466-a25e-0b45ade68efd",
+    "Description": "DDoS protection should be enabled for all virtual networks with a subnet that is part of an application gateway with a public IP.",
+    "Severity": "Medium",
+    "Remediation": "1. DDoS protection plans > +Create. 2. Select sub/RG. 3. Associate with VNets containing public IPs."
+  },
+  {
+    "PolicyId": "ab6a902f-9493-453b-928d-62c30b11b5a6",
+    "Description": "Client certificates allow for the app to request a certificate for incoming requests. Only clients that have a valid certificate will be able to reach the app. This policy applies to apps with Http version set to 1.1.",
+    "Severity": "Medium",
+    "Remediation": "1. Function App > Configuration > General settings. 2. Set Client certificate mode = Require. 3. Save."
+  },
+  {
+    "PolicyId": "b4330a05-a843-4bc8-bf9a-cacce50c67f4",
+    "Description": "Audit enabling of resource logs. This enables you to recreate activity trails to use for investigation purposes; when a security incident occurs or when your network is compromised",
+    "Severity": "Low",
+    "Remediation": "1. Search service > Diagnostic settings. 2. +Add diagnostic setting. 3. Select categories + destination. 4. Save."
+  },
+  {
+    "PolicyId": "b4dec045-250a-48c2-b5cc-e0c4eec8b5b4",
+    "Description": "Audit provisioning of a Microsoft Entra administrator for your PostgreSQL server to enable Microsoft Entra authentication. Microsoft Entra authentication enables simplified permission management and centralized identity management of database users and other Microsoft services",
+    "Severity": "Medium",
+    "Remediation": "1. PostgreSQL server > Microsoft Entra admin. 2. Set admin. 3. Select user/group. 4. Save."
+  },
+  {
+    "PolicyId": "b52376f7-9612-48a1-81cd-1ffe4b61032c",
+    "Description": "Disable the public network access property to improve security and ensure your Azure Database for PostgreSQL can only be accessed from a private endpoint. This configuration disables access from any public address space outside of Azure IP range, and denies all logins that match IP or virtual network-based firewall rules.",
+    "Severity": "Medium",
+    "Remediation": "1. PostgreSQL server > Networking. 2. Set Public network access = Disabled. 3. Ensure private endpoints configured. 4. Save."
+  },
+  {
+    "PolicyId": "ba769a63-b8cc-4b2d-abf6-ac33c7204be8",
+    "Description": "Manage encryption at rest of Azure Machine Learning workspace data with customer-managed keys. By default, customer data is encrypted with service-managed keys, but customer-managed keys are commonly required to meet regulatory compliance standards. Customer-managed keys enable the data to be encrypted with an Azure Key Vault key created and owned by you. You have full control and responsibility for the key lifecycle, including rotation and management. Learn more at https://aka.ms/azureml-workspaces-cmk.",
+    "Severity": "Low",
+    "Remediation": "1. Create Key Vault + key. 2. At workspace creation, select CMK encryption. 3. Specify vault/key. Note: must be set at creation."
+  },
+  {
+    "PolicyId": "c95c74d9-38fe-4f0d-af86-0c7d626a315c",
+    "Description": "Audit enabling of resource logs. This enables you to recreate activity trails to use for investigation purposes; when a security incident occurs or when your network is compromised",
+    "Severity": "Low",
+    "Remediation": "1. Data Lake Analytics > Diagnostic settings. 2. +Add diagnostic setting. 3. Select categories + destination. 4. Retain >= 1 year."
+  },
+  {
+    "PolicyId": "f655e522-adff-494d-95c2-52d4f6d56a42",
+    "Description": "Install Guest Attestation extension on supported virtual machine scale sets to allow Microsoft Defender for Cloud to proactively attest and monitor the boot integrity. Once installed, boot integrity will be attested via Remote Attestation. This assessment applies to Trusted Launch and Confidential Windows virtual machine scale sets.",
+    "Severity": "Low",
+    "Remediation": "To install Guest Attestation extension on supported Windows virtual machine scale sets: 1. In the Azure portal, open Cloud Shell. 2. Run the following Azure CLI command: 'az vmss extension set --name GuestAttestation --publisher Microsoft.Azure.Security.WindowsAttestation' --vmss-name MyVMSS --resource-group MyResourceGroup'."
+  },
+  {
+    "PolicyId": "94e1c2ac-cbbe-4cac-a2b5-389c812dee87",
+    "Description": "Accounts with write permissions that have been provisioned outside of the Azure Active Directory tenant (different domain names), should be removed from your Azure resources.<br> These guest accounts are not managed to the same standards as enterprise tenant identities.<br> This makes them potential targets for threat actors looking to find ways to access your data without being noticed.<br> By removing these accounts, you can reduce the risk of unauthorized data access and potential breaches..<br>",
+    "Severity": "High",
+    "Remediation": "Review the list of guest accounts that require access removal on the Accounts section. Select an account to view its role definitions and locate source scope. If you accept the risk for a specific account, use the exempt capability to exclude it from evaluation.<br><ol><li>Go to the <strong>Azure portal</strong>.</li><li>Open <strong>Access control (IAM)</strong> at a scope, such as management group, subscription, resource group, or resource, where the guest user has a role assignment.</li><li>Click the <strong>Role assignments</strong> tab to view all the role assignments.</li><li>In the list of role assignments, add a checkmark next to the guest user with the role assignment you want to remove.</li><li>Click <strong>Remove</strong>. In the remove role assignment message that appears, click <strong>Yes</strong>.</li></ol>"
+  },
+  {
+    "PolicyId": "0cfea604-3201-4e14-88fc-fae4c427a6c5",
+    "Description": "It's important to remove accounts that have been disabled from signing in on Active Directory from your Azure resources.<br> These disabled accounts, especially those with owner permissions, can become targets for attackers.<br> If these accounts are compromised, attackers could gain unnoticed access to your data.<br> Therefore, to maintain a secure environment, we recommend removing these accounts from Azure resources..<br>",
+    "Severity": "High",
+    "Remediation": "Review the list of accounts that are disabled from signing in on the Accounts section. Select an account to view its role definitions and locate the source scope. If you accept the risk for specific account, use the exempt capability to exclude it from evaluation.<ol><li>Go to the <strong>Azure portal</strong>.</li><li>Open <strong>Access control (IAM)</strong> at a scope, such as management group, subscription, resource group, or resource, where the guest user has a role assignment.</li><li>Click the <strong>Role assignments</strong> tab to view all the role assignments.</li><li>In the list of role assignments, add a checkmark next to the disabled user with the role assignment you want to remove.</li><li>Click <strong>Remove</strong>. In the remove role assignment message that appears, click <strong>Yes</strong>.</li></ol>"
+  },
+  {
+    "PolicyId": "2913021d-f2fd-4f3d-b958-22354e2bdbcb",
+    "Description": "Microsoft Defender for App Service leverages the scale of the cloud, and the visibility that Azure has as a cloud provider, to monitor for common web app attacks.<br>Microsoft Defender for App Service can discover attacks on your applications and identify emerging attacks.<br><br>Important: Remediating this recommendation will result in charges for protecting your App Service plans. If you don't have any App Service plans in this subscription, no charges will be incurred.<br>If you create any App Service plans on this subscription in the future, they will automatically be protected and charges will begin at that time.<br>Learn more in <a target=\"_blank\" href=\"https://docs.microsoft.com/azure/defender-for-cloud/defender-for-app-service-introduction?wt.mc_id=defenderforcloud_inproduct_portal_recoremediation\">Protect your web apps and APIs</a>.",
+    "Severity": "High",
+    "Remediation": "To enable this plan on all App Service plans in a subscription:<br>1. From Defender for Cloud's <b>Environment settings</b> page, select the relevant subscription.<br>2. In the <b>Defender plans</b> page, set <b>App Service</b> to <b>On</b>."
+  },
+  {
+    "PolicyId": "0a15ec92-a229-4763-bb14-0ea34a568f8d",
+    "Description": "Azure Policy add-on for Kubernetes extends <a target=\"_blank\" href=\"https://github.com/open-policy-agent/gatekeeper\">Gatekeeper</a> v3, an admission controller webhook for <a target=\"_blank\" href=\"https://www.openpolicyagent.org/\">Open Policy Agent</a> (OPA), to apply at-scale enforcements and safeguards on your clusters in a centralized, consistent manner.<p>Defender for Cloud requires the Add-on to audit and enforce security capabilities and compliance inside your clusters. <a target=\"_blank\" href=\"https://docs.microsoft.com/azure/governance/policy/concepts/policy-for-kubernetes\"> Learn more</a>.</p><p>Requires Kubernetes v1.14.0 or later.</p>",
+    "Severity": "High",
+    "Remediation": "To configure the Azure Policy Add-on for use with your Azure Kubernetes Service cluster, follow the instructions in <a target=\"_blank\" href=\"https://docs.microsoft.com/azure/governance/policy/concepts/policy-for-kubernetes#install-azure-policy-add-on-for-aks?wt.mc_id=defenderforcloud_inproduct_portal_recoremediation\">Install Azure Policy Add-on for AKS</a>.<br><br><u>Auto provisioning:</u><br>You can also auto deploy this add-on as explained in <a target=\"_blank\" href=\"https://docs.microsoft.com/azure/defender-for-cloud/enable-data-collection#enable-auto-provisioning-of-the-log-analytics-agent-and-extensions-\">Enable auto provisioning of extensions</a>.<br>When auto provisioning for the add-on is set to <b>On</b>, the extension is enabled by default in all existing and future clusters (that meet the add-on installation requirements)."
+  },
+  {
+    "PolicyId": "0e60b895-3786-45da-8377-9c6b4b6ac5f9",
+    "Description": "Defender for Cloud identified that remote debugging is enabled for your Function, which can expose sensitive information. It is recommended to disable remote debugging in production environments.",
+    "Severity": "Low",
+    "Remediation": "To ensure the Remote debugging is set to \"Off\" in production environments:<br>1.\tIn the Azure portal, navigate to your Azure Function.<br>2.\tFrom the menu, open the Configuration settings page.<br>3. Locate the Debugging configuration.<br>4. Set the Remote debugging to \"Off\" to avoid exposing sensitive debug information."
+  },
+  {
+    "PolicyId": "a451c1ef-c6ca-483d-87ed-f49761e3ffb5",
+    "Description": "Audit built-in roles such as 'Owner, Contributer, Reader' instead of custom RBAC roles, which are error prone. Using custom roles is treated as an exception and requires a rigorous review and threat modeling",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "1d84d5fb-01f6-4d12-ba4f-4a26081d403d",
+    "Description": "Virtual Machines (classic) was deprecated and these VMs should be migrated to Azure Resource Manager.<br>Because Azure Resource Manager now has full IaaS capabilities and other advancements, we deprecated the management of IaaS virtual machines (VMs) through Azure Service Manager (ASM) on February 28, 2020. This functionality will be fully retired on March 1, 2023.<br><br>To view all affected classic VMs make sure to select all your Azure subscriptions under 'directories + subscriptions' tab.<br><br>Available resources and information about this tool & migration:<br><a href='https://docs.microsoft.com/azure/virtual-machines/classic-vm-deprecation?toc=/azure/virtual-machines/windows/toc.json&bc=/azure/virtual-machines/windows/breadcrumb/toc.json'>Overview of Virtual machines (classic) deprecation, step by step process for migration & available Microsoft resources.</a><br><a href='https://docs.microsoft.com/azure/virtual-machines/migration-classic-resource-manager-deep-dive?toc=/azure/virtual-machines/windows/toc.json&bc=/azure/virtual-machines/windows/breadcrumb/toc.json'>Details about Migrate to Azure Resource Manager migration tool.</a><br><a href='https://docs.microsoft.com/azure/virtual-machines/windows/migration-classic-resource-manager-ps'>Migrate to Azure Resource Manager migration tool using PowerShell.</a>",
+    "Severity": "High",
+    "Remediation": "To migrate virtual machines to new ARM resources: <br>1. Go to the Virtual machines (classic) Portal Blade.<br>2. Under <b>Subscriptions</b>, select all available subscriptions to get full list of affected classic VMs.<br>3. Click on <b>Migrate to ARM.</b><br>4. Click on <b>Validate</b>. If validate failed, use the suggested methods in the error messages or at <a href='https://docs.microsoft.com/azure/virtual-machines/windows/migration-classic-resource-manager-overview#unsupported-features-and-configurations'>Migration Overview document</a> to fix the errors.<br>5. Click on <b>Prepare</b>. If prepare failed, use the suggested methods in the error messages or at <a href='https://docs.microsoft.com/azure/virtual-machines/windows/migration-classic-resource-manager-overview#unsupported-features-and-configurations'>Migration Overview document</a> to fix the errors.<br>6. View migrated virtual machines at <b>Virtual Machines</b> Portal Blade and Test their operation.<br>7. (Optional) Click on <b>Abort</b> to rollback migration.<br>8. Click on <b>Commit</b>. Commit finalizes the migration and cannot be rolled back."
+  },
+  {
+    "PolicyId": "e8eef0a8-67cf-4eb4-9386-14b0e78733d4",
+    "Description": "Azure Private Link provides a secure connection between your virtual network and Azure services, eliminating the need for a public IP address.<br> It manages the connectivity over the Azure backbone network.<br> By assigning private endpoints to your container registries, you can prevent data leakage risks.<br> Therefore, we recommend using private link for container registries to ensure secure and private connectivity.<br>",
+    "Severity": "Medium",
+    "Remediation": "To enable private links for a registry: 1. Ensure the registry's SKU is set to Premium (SKUs can be upgraded) 2. In the Private endpoints tab, under Network Settings, add basic endpoint information such as name and region 3. On the next page, add registry resource information (such as: name, resource type and subscription) 4. On the next page, add networking and private dns configuration. 5. Create the private endpoint resource. For more information, see: https://aka.ms/acr/privatelink"
+  },
+  {
+    "PolicyId": "f9d614c5-c173-4d56-95a7-b4437057d193",
+    "Description": "It's important to regularly update the TLS software used in function apps to the latest version.<br>\nThe Transport Layer Security (TLS) protocol provides secure communication between web applications and servers.<br>\nUsing outdated versions of TLS can expose the function apps to vulnerabilities and potential cyber attacks.<br>\nTherefore, we recommend to always use the latest version of TLS to ensure the highest level of security and data protection.<br>",
+    "Severity": "High",
+    "Remediation": "To update your function app to the latest TLS version:<br>1. Navigate to Azure App Service  2. Select TLS/SSL settings 3. Under the Protocol Settings section, choose the latest Minimum TLS Version.<br>For more information on managing TLS/SSL settings, visit here: <a href=\"https://aka.ms/add-tls\" target=\"_blank\">https://aka.ms/add-tls</a>"
+  },
+  {
+    "PolicyId": "4d24b6d4-5e53-4a4f-a7f4-618fa573ee4b",
+    "Description": "FTPS, or FTP Secure, provides an additional layer of security by encrypting the file transfer process.<br> This helps safeguard sensitive data from unauthorized access.<br> If this measure isn't implemented, the apps could be at risk of data breaches and unauthorized access, which could compromise user data and the integrity of the system.<br> Therefore, we recommend enabling FTPS enforcement.<br>",
+    "Severity": "High",
+    "Remediation": "To ensure enforcement of FTPS only for your web app:<br>1. Go to the App Service for your API app 2. Select Configuration, and go to the General Settings tab 3. In FTP state, select FTPS only.<br>For more information, visit here: <a href=\"https://aka.ms/deploy-ftp\" target=\"_blank\">https://aka.ms/deploy-ftp</a>"
+  },
+  {
+    "PolicyId": "0e246bcf-5f6f-4f87-bc6f-775d4712c7ea",
+    "Description": "To ensure that only applications from allowed networks, machines, or subnets can access your cluster, restrict access to your Kubernetes API server. You can restrict access by defining authorized IP ranges, or by setting up your API servers as private clusters as explained in<a target=\"_blank\" href=\"https://docs.microsoft.com/azure/aks/private-clusters\">Create a private Azure Kubernetes Service cluster</a>.",
+    "Severity": "High",
+    "Remediation": "To manually configure authorized IP ranges, follow the steps in <a target=\"_blank\" href=\"https://docs.microsoft.com/azure/aks/api-server-authorized-ip-ranges?WT.mc_id=Portal-Microsoft_Azure_Security\">Secure access to the API server using authorized IP address ranges in Azure Kubernetes Service (AKS)</a>. If your existing cluster uses a Basic SKU Load Balancer, you'll need to redeploy or migrate to a new AKS cluster using the Standard SKU Load Balancer as explained in <a target=\"_blank\" href=\"https://docs.microsoft.com/azure/aks/load-balancer-standard#moving-from-a-basic-sku-load-balancer-to-standard-sku\">Moving from a basic SKU load balancer to standard SKU</a>. If you decide not to redeploy, and you want to move these clusters to the 'not applicable' tab, follow the steps in <a target=\"_blank\" href=\"https://docs.microsoft.com/azure/defender-for-cloud/exempt-resource#define-an-exemption?wt.mc_id=defenderforcloud_inproduct_portal_recoremediation\">Define an exemption</a>."
+  },
+  {
+    "PolicyId": "a4af4a39-4135-47fb-b175-47fbdf85311d",
+    "Description": "Defender for Cloud identified that this Azure Web App is not accessible only over HTTPS. This poses a risk of man-in-the-middle attacks where data in transit could be compromised. Use of HTTPS ensures server/service authentication and protects data in transit from network layer eavesdropping attacks.",
+    "Severity": "High",
+    "Remediation": "To redirect all HTTP traffic to HTTPS, we recommend the following steps:<br>1. In the Azure portal, navigate to your Web App.<br>2. From the left menu, select 'Configuration'.<br>3. Go to the 'General settings' tab.<br>4. Find the 'HTTPS Only' toggle and set it to 'On'.<br>5. Click 'Save' to apply the changes.<br><br>This setting ensures all traffic to your Web App is encrypted using TLS/SSL, protecting your data in transit from network layer eavesdropping attacks."
+  },
+  {
+    "PolicyId": "404c3081-a854-4457-ae30-26a93ef643f9",
+    "Description": "Secure transfer is an option that forces your storage account to accept requests only from secure connections (HTTPS). Use of HTTPS ensures authentication between the server and the service and protects data in transit from network layer attacks such as man-in-the-middle, eavesdropping, and session-hijacking.",
+    "Severity": "High",
+    "Remediation": "To enable secure transfer required:<br>1. In your storage account, go to the 'Configuration' page.<br>2. Enable 'Secure transfer required'."
+  },
+  {
+    "PolicyId": "8d7e1fde-fe26-4b5f-8108-f8e432cbc2be",
+    "Description": "It's important to remove disabled accounts that have read and write permissions on Azure resources.<br> These accounts, although disabled from signing in on Active Directory, can still be targeted by attackers.<br> If exploited, these accounts could provide unauthorized access to your data, potentially leading to data breaches.<br> Therefore, to maintain a secure environment, we recommend removing these accounts from Azure resources.<br>",
+    "Severity": "High",
+    "Remediation": "Review the list of accounts that are disabled from signing in on the Accounts section. Select an account to view its role definitions and locate the source scope. If you accept the risk for specific account, use the exempt capability to exclude it from evaluation.<ol><li>Go to the <strong>Azure portal</strong>.</li><li>Open <strong>Access control (IAM)</strong> at a scope, such as management group, subscription, resource group, or resource, where the guest user has a role assignment.</li><li>Click the <strong>Role assignments</strong> tab to view all the role assignments.</li><li>In the list of role assignments, add a checkmark next to the disabled user with the role assignment you want to remove.</li><li>Click <strong>Remove</strong>. In the remove role assignment message that appears, click <strong>Yes</strong>.</li></ol>"
+  },
+  {
+    "PolicyId": "339353f6-2387-4a45-abe4-7f529d121046",
+    "Description": "Accounts with owner permissions that have been provisioned outside of the Azure Active Directory tenant (different domain names), should be removed from your Azure resources.<br> These guest accounts are not managed to the same standards as enterprise tenant identities.<br> This makes them potential targets for threat actors looking to find ways to access your data without being noticed.<br> By removing these accounts, you can reduce the risk of unauthorized data access and potential breaches.<br>",
+    "Severity": "High",
+    "Remediation": "Review the list of guest accounts that require access removal on the Accounts section. Select an account to view its role definitions and locate source scope. If you accept the risk for a specific account, use the exempt capability to exclude it from evaluation.<br><ol><li>Go to the <strong>Azure portal</strong>.</li><li>Open <strong>Access control (IAM)</strong> at a scope, such as management group, subscription, resource group, or resource, where the guest user has a role assignment.</li><li>Click the <strong>Role assignments</strong> tab to view all the role assignments.</li><li>In the list of role assignments, add a checkmark next to the guest user with the role assignment you want to remove.</li><li>Click <strong>Remove</strong>. In the remove role assignment message that appears, click <strong>Yes</strong>.</li></ol>"
+  },
+  {
+    "PolicyId": "0da106f2-4ca3-48e8-bc85-c638fe6aea8f",
+    "Description": "Defender for Cloud identified that Managed Identity (System-assigned or User-assigned) is not enabled in the Identity settings of your Azure Functions. <br> This poses a risk of compromised secrets and reduced security when accessing Azure resources. Properly configuring Managed Identity ensures secure, automated credential management.<br>",
+    "Severity": "Medium",
+    "Remediation": "To enable and configure a Managed Identity:<br>1. In the Azure portal, navigate to your Azure Function.<br>2. From the left menu, select Identity.<br>3. Enable and configure a System-assigned or User-assigned Managed Identity for secure, credential-less access to resources."
+  },
+  {
+    "PolicyId": "862e97cf-49fc-4a5c-9de4-40d4e2e7c8eb",
+    "Description": "Firewall rules should be defined on your Azure Cosmos DB accounts to prevent traffic from unauthorized sources. Accounts that have at least one IP rule defined with the virtual network filter enabled are deemed compliant. Accounts disabling public access are also deemed compliant.",
+    "Severity": "Medium",
+    "Remediation": "To configure your Azure Cosmos DB firewall and add IP rules: 1. Go to the \"Firewall and virtual networks\" section of your Cosmos DB account. 2. Select \"Selected networks\". 3. Add the IP addresses or ranges you want to allow. For more details, follow the instructions in https://aka.ms/cosmosdb-firewall"
+  },
+  {
+    "PolicyId": "f0e6e85b-9b9f-4a4b-b67b-f730d42f1b0b",
+    "Description": "Upgrading to the latest version of TLS (Transport Layer Security) for web apps is a critical security measure.<br>\nThe latest version of TLS provides enhanced encryption and security features, protecting data during transmission.<br>\nIf not updated, the web app could be susceptible to various security threats, including data breaches and man-in-the-middle attacks.<br>\nTherefore, it is strongly advised to keep TLS updated to the latest version to ensure secure data transmission.<br>",
+    "Severity": "High",
+    "Remediation": "To update your web app to the latest TLS version:<br>1. Navigate to Azure App Service  2. Select TLS/SSL settings 3. Under the Protocol Settings section, choose the latest Minimum TLS Version.<br>For more information on managing TLS/SSL settings, visit here: <a href=\"https://aka.ms/add-tls\" target=\"_blank\">https://aka.ms/add-tls</a>"
+  },
+  {
+    "PolicyId": "9daedab3-fb2d-461e-b861-71790eead4f6",
+    "Description": "Azure Security Center has identified some of your network security groups' inbound rules to be too permissive. Inbound rules should not allow access from 'Any' or 'Internet' ranges. This can potentially enable attackers to target your resources.",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "09024ccc-0c5f-475e-9457-b7c0d9ed487b",
+    "Description": "Designate more than one subscription owner in order to have administrator access redundancy.",
+    "Severity": "High",
+    "Remediation": "To add another account with owner permissions to your subscription:<br>Click a subscription from the list of subscriptions below or click 'Take action' if you are coming from a specific subscription.<br>The Access control (IAM) page opens.<br>1. Click 'Add' to open the Add role assignment pane.<br>If you don't have permissions to assign roles, the Add role assignment option will be disabled<br>1. In the 'Role' drop-down list, select the Owner role.<br>2. In the Select list, select a user.<br>3. Select 'Save'."
+  },
+  {
+    "PolicyId": "6e2593d9-add6-4083-9c9b-4b7d2188c899",
+    "Description": "Enabling email notifications for high severity alerts in Defender for Cloud is a crucial step in maintaining a secure environment.<br> This feature ensures that the relevant personnel in your organization are promptly notified in the event of a potential security breach.<br> If not enabled, there could be delays in responding to critical security incidents, potentially leading to more severe consequences.<br> Therefore, we recommend enabling this feature to ensure timely response to high severity alerts.<br>",
+    "Severity": "Low",
+    "Remediation": "To configure email notifications: 1. From Defender for Cloud's <b>Environment settings</b> page, select the relevant subscription.<br>2. In the <b>Email notifications</b> page, select the recipients and notification types.<br>3. In the 'Notification type' area, ensure mails are sent regarding security alerts from severity 'high'.<br>4. Select <b>Save</b>."
+  },
+  {
+    "PolicyId": "91a78b24-f231-4a8a-8da9-02c35b2b6510",
+    "Description": "Enabling diagnostic logs in App Service is a crucial step for maintaining a secure and transparent system.<br> These logs provide a detailed record of activities, which can be invaluable for investigating security incidents or network compromises.<br> If diagnostic logs are not enabled, it may be difficult to identify and resolve security issues, potentially leading to prolonged system vulnerabilities and increased risk of data breaches.<br>",
+    "Severity": "Medium",
+    "Remediation": "To enable resource logs for an App Service: 1. Navigate to your App Service. 2. Go to 'Diagnostic Settings' tab. 3. Enable necessary auditing services for your specified apps. For more information, please go to <a href=\"https://aka.ms/enabling-diagnostic-settings\" target=\"_blank\">https://aka.ms/enabling-diagnostic-settings</a>."
+  },
+  {
+    "PolicyId": "34c877ad-507e-4c82-993e-3452a6e0ad3c",
+    "Description": "Review the settings of network access in your storage account firewall settings. We recommended configuring network rules so that only applications from allowed networks can access the storage account. To allow connections from specific internet or on-premise clients, access can be granted to traffic from specific Azure virtual networks or to public internet IP address ranges.",
+    "Severity": "Low",
+    "Remediation": "<br>1. In your storage account, go to 'Firewalls and virtual networks'.<br>2. Under 'Allow access from', choose 'Selected networks'.<br>3. Configure the relevant virtual networks and IP ranges that should be allowed to access your storage account.<br>4. Configure <a target='_blank' href='https://docs.microsoft.com/azure/storage/common/storage-network-security#exceptions'>\"Allow trusted Microsoft services to access your storage account\"</a>."
+  },
+  {
+    "PolicyId": "37e0d2fe-28a5-43d6-a273-67d37d1f5606",
+    "Description": "To benefit from new capabilities in Azure Resource Manager, you can migrate existing deployments from the Classic deployment model. Resource Manager enables security enhancements such as: stronger access control (RBAC), better auditing, ARM-based deployment and governance, access to managed identities, access to key vault for secrets, Azure AD-based authentication and support for tags and resource groups for easier security management. <a target='_blank' href='https://docs.microsoft.com/azure/virtual-machines/windows/migration-classic-resource-manager-overview'>Learn more</a>",
+    "Severity": "Low",
+    "Remediation": "To migrate storage accounts to new ARM resources : <br>1. Go to the Storage Account<br>2. Click on <b>Migrate to ARM</b> and follow the instructions."
+  },
+  {
+    "PolicyId": "2b9ad585-36bc-4615-b300-fd4435808332",
+    "Description": "Defender for Cloud identified that Managed Identity (System-assigned or User-assigned) is not enabled in the Identity settings of your Web Apps.<br> This poses a risk of compromised secrets and reduced security when accessing Azure resources. Properly configuring Managed Identity ensures secure, automated credential management.<br>",
+    "Severity": "High",
+    "Remediation": "To enable and configure a Managed Identity:<br>1. In the Azure portal, navigate to your Web App.<br>2. From the left menu, select Identity.<br>3. Enable and configure a System-assigned or User-assigned Managed Identity for secure, credential-less access to resources."
+  },
+  {
+    "PolicyId": "0b60c0b2-2dc2-4e1c-b5c9-abbed971de53",
+    "Description": "Enabling purge protection on key vaults is a critical security measure to prevent permanent data loss.<br> This feature enforces a mandatory retention period for soft-deleted key vaults, making them immune to purging during this period.<br> Without this protection, a malicious insider could potentially delete and purge key vaults, leading to irreversible data loss.<br> Therefore, it's important to activate purge protection to safeguard against such insider threats.<br>",
+    "Severity": "Medium",
+    "Remediation": "To enable purge protection for your key vault:  1. Log in to the Azure portal and select your key vault. 2. Click on the 'Properties' tab. 3. Select the radio button corresponding to \"Enable purge protection\". 4. Select 'Save'. Soft delete is a pre-requisite for purge protection, if you have not already enabled this option, please select the radio button corresponding to \"Enable soft delete\" first. Please visit https://aka.ms/keyvaultsoftdelete for detailed configuration steps."
+  },
+  {
+    "PolicyId": "a1840de2-8088-4ea8-b153-b4c723e9cb01",
+    "Description": "Microsoft Defender for Containers provides cloud-native Kubernetes security capabilities including environment hardening, workload protection, and run-time protection.<br> When you enable the SecurityProfile.AzureDefender profile on your Azure Kubernetes Service cluster, an agent is deployed to your cluster to collect security event data.<br>Learn more about [Microsoft Defender for Containers](https://docs.microsoft.com/azure/defender-for-cloud/defender-for-containers-introduction?tabs=defender-for-container-arch-aks#architecture-overview).",
+    "Severity": "High",
+    "Remediation": "To enable the profile using Azure CLI, Azure Resource Manager, or the REST API, follow the instructions in <a target=\"_blank\" href=\"https://docs.microsoft.com/azure/defender-for-cloud/defender-for-kubernetes-introduction?wt.mc_id=defenderforcloud_inproduct_portal_recoremediation\">Enable the SecurityProfile.AzureDefender profile</a>."
+  },
+  {
+    "PolicyId": "7fe3b40f-802b-4cdd-8bd4-fd799c948cc2",
+    "Description": "Microsoft Defender for SQL is a unified package that provides advanced SQL security capabilities.<br>It includes functionality for surfacing and mitigating potential database vulnerabilities, detecting anomalous activities that could indicate a threat to your database, and discovering and classifying sensitive data.<br>Important: Protections from this plan are charged as shown on the <b>Defender plans</b> page. If you don't have any Azure SQL Database servers in this subscription, you won't be charged. If you later create Azure SQL Database servers on this subscription, they'll automatically be protected and charges will begin. Learn about the <a target=\"_blank\" href=\"https://aka.ms/pricing-security-center\">pricing details per region</a>.<br>Learn more in <a target=\"_blank\" href=\"https://docs.microsoft.com/azure/defender-for-cloud/defender-for-sql-introduction?wt.mc_id=defenderforcloud_inproduct_portal_recoremediation\">Introduction to Microsoft Defender for SQL</a>.",
+    "Severity": "High",
+    "Remediation": "To enable this plan on all Azure SQL Database servers in a subscription:<br>1. From Defender for Cloud's <b>Environment settings</b> page, select the relevant subscription.<br>2. In the <b>Defender plans</b> page, set <b>Azure SQL Database servers</b> to <b>On</b>."
+  },
+  {
+    "PolicyId": "cb510bfd-1cba-4d9f-a230-cb0976f4bb71",
+    "Description": "Defender for Cloud identified that remote debugging is enabled for your Web App, which can expose sensitive information. It is recommended to disable remote debugging in production environments.",
+    "Severity": "Medium",
+    "Remediation": "To ensure the Remote debugging is set to \"Off\" in production environments:<br>1.\tIn the Azure portal, navigate to your Web Application.<br>2. From the menu, open the Configuration settings page.<br>3. Locate the Debugging configuration.<br>4. Set the Remote debugging to \"Off\" to avoid exposing sensitive debug information."
+  },
+  {
+    "PolicyId": "97566dd7-78ae-4997-8b36-1c7bfe0d8121",
+    "Description": "Enable Secure Boot on supported Windows virtual machines to mitigate against malicious and unauthorized changes to the boot chain. Once enabled, only trusted bootloaders, kernel and kernel drivers will be allowed to run. This assessment applies to Trusted Launch and Confidential Windows virtual machines.",
+    "Severity": "Low",
+    "Remediation": "Enabling Secure Boot will trigger an immediate SYSTEM REBOOT. To enable it: 1. Select the VM. 2. On the VM page, navigate to the 'Configuration' tab. 3. On the 'Configuration' page, check 'Secure boot'. 4. Click 'Save'."
+  },
+  {
+    "PolicyId": "4f11b553-d42e-4e3a-89be-32ca364cad4c",
+    "Description": "To reduce the potential for breaches by compromised owner accounts, we recommend limiting the number of owner accounts to a maximum of 3",
+    "Severity": "High",
+    "Remediation": "To remove owner permissions from user accounts on your subscription:<br>Click a subscription from the list of subscriptions below or click 'Take action' if you are coming from a specific subscription.<br>The Access control (IAM) page opens.<br>1. Click the Role assignments tab and set the 'Role' filter to 'Owner'.<br>2. Select the owners you want to remove.<br>3. Click Remove."
+  },
+  {
+    "PolicyId": "4f4f78b8-e367-4b10-a341-d9a4ad5cf1c7",
+    "Description": "Setting a security contact to receive email notifications from Defender for Cloud is important to ensure prompt response to potential security breaches in your subscriptions.<br> This contact will be notified whenever there's a security issue, allowing for immediate action.<br> If this is not set, your organization may not be aware of breaches in a timely manner, potentially leading to prolonged exposure and increased damage.<br>",
+    "Severity": "Low",
+    "Remediation": "To set up a security contact:<br>1. From Defender for Cloud's <b>Environment settings</b> page, select the relevant subscription.<br>2. In the <b>Email notifications</b> page, select the recipients and notification types.<br>3. Select <b>Save</b>."
+  },
+  {
+    "PolicyId": "1e66c121-a66a-4b1f-9b83-0fd99bf0fc2d",
+    "Description": "Deleting a key vault without soft delete enabled permanently deletes all secrets, keys, and certificates stored in the key vault. Accidental deletion of a key vault can lead to permanent data loss. Soft delete allows you to recover an accidentally deleted key vault for a configurable retention period.",
+    "Severity": "High",
+    "Remediation": "To enable soft delete protection for your key vault: 1. Log in to the Azure portal and select your key vault. 2. Click on the 'Properties' tab. 3. Select the radio button corresponding to \"Enable soft delete\". 4. Enter a retention period in days. Select 'Save'. Please visit https://aka.ms/keyvaultsoftdelete for detailed configuration steps."
+  },
+  {
+    "PolicyId": "0820b7b9-23aa-4725-a1ce-ae4558f718e5",
+    "Description": "Cross-Origin Resource Sharing (CORS) should not allow all domains to access your Function app. Allow only required domains to interact with your Function app.",
+    "Severity": "Low",
+    "Remediation": "To allow only required domains to interact with your web app, we recommend the following steps:<br>1. Go to the app service CORS page<br>2. Remove the \"*\" defined and instead specify explicit origins that should be allowed to make cross-origin calls<br>3. Click Save"
+  },
+  {
+    "PolicyId": "7f89b1eb-583c-429a-8828-af049802c1d9",
+    "Description": "Audit diagnostic setting for selected resource types. Be sure to select only resource types which support diagnostics settings.",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "1c30f9cd-b84c-49cc-aa2c-9288447cc3b3",
+    "Description": "Enable virtual TPM device on supported virtual machines to facilitate Measured Boot and other OS security features that require a TPM. Once enabled, vTPM can be used to attest boot integrity. This assessment only applies to trusted launch enabled virtual machines.",
+    "Severity": "Low",
+    "Remediation": "Enabling vTPM will trigger an immediate SYSTEM REBOOT. To enable it: 1. Select the VM. 2. On the VM page, navigate to the 'Configuration' tab. 3. On the 'Configuration' page, check 'vTPM'. 4. Click 'Save'."
+  },
+  {
+    "PolicyId": "1cb4d9c2-f88f-4069-bee0-dba239a57b09",
+    "Description": "Install Guest Attestation extension on supported virtual machines to allow Microsoft Defender for Cloud to proactively attest and monitor the boot integrity. Once installed, boot integrity will be attested via Remote Attestation. This assessment applies to Trusted Launch and Confidential Windows virtual machines.",
+    "Severity": "Low",
+    "Remediation": "To install Guest Attestation extension on supported Windows virtual machines: 1. In the Azure portal, open Cloud Shell. 2. Run the following Azure CLI command: 'az vm extension set --name GuestAttestation --publisher Microsoft.Azure.Security.WindowsAttestation --vm-name MyVM --resource-group MyResourceGroup'."
+  },
+  {
+    "PolicyId": "cf820ca0-f99e-4f3e-84fb-66e913812d21",
+    "Description": "Enable logs and retain them for up to a year. This enables you to recreate activity trails for investigation purposes when a security incident occurs or your network is compromised.",
+    "Severity": "Low",
+    "Remediation": "To enable Key Vault diagnostics:<br>1. Go to Key Vault and click on your subscription.<br>2. Click <b>Diagnostic settings</b> and then click <b>Turn on diagnostics</b>.<br>3. Select one of the options to store the diagnostics logs and follow the instructions. <br>Note : We recommend setting a retention for the logs. If you select the storage account option , make sure to set the retention to 1 year."
+  },
+  {
+    "PolicyId": "34f95f76-5386-4de7-b824-0d8478470c9d",
+    "Description": "To ensure you can recreate activity trails for investigation purposes when a security incident occurs or your network is compromised, enable logging. If your diagnostic logs aren't being sent to a Log Analytics workspace, Azure Storage account, or Azure Event Hub, ensure you've configured diagnostic settings to send platform metrics and platform logs to the relevant destinations. Learn more in Create diagnostic settings to send platform logs and metrics to different destinations.",
+    "Severity": "Low",
+    "Remediation": "To enable diagnostics for a logic app: 1. Open Azure Logic Apps and select the logic app. 2. From the menu, select Diagnostic settings. 3. Select Edit setting if you have an existing setting or select Add diagnostic setting to create a new configuration. 4. Select the options to define what to log and where to store it. 5. Save your settings.<br>Note :  If you use storage accounts, we recommend setting a retention for the logs. To ensure the recommendation evaluates the retention dates across all resources, open the ASC default initiative assignment and set the parameter \"Required retention (in days) for logs..\" to the desired retention dates that you want the recommendation to evaluate."
+  },
+  {
+    "PolicyId": "399b2637-a50f-4f95-96f8-3a145476eb15",
+    "Description": "FTPS, or FTP Secure, provides an additional layer of security by encrypting the file transfer process.<br> This helps safeguard sensitive data from unauthorized access.<br> If this measure isn't implemented, the apps could be at risk of data breaches and unauthorized access, which could compromise user data and the integrity of the system.<br> Therefore, we recommend enabling FTPS enforcement.<br>",
+    "Severity": "High",
+    "Remediation": "To ensure enforcement of FTPS only for your function app:<br>1. Navigate to the Configurations for your Function app.<br>2. Select Configuration, and go to the General Settings tab.<br>3. Select the General Settings tab.<br>4. Under the FTP state section, select FTPS only.<br>For more information, visit here: <a href=\"https://aka.ms/deploy-ftp\" target=\"_blank\">https://aka.ms/deploy-ftp</a><br>Learn more about <a href=\"https://docs.microsoft.com/en-us/azure/azure-functions/functions-deployment-technologies#deployment-technology-availability\" target=\"_blank\">Azure Functions Deployment Technology Availability</a>"
+  },
+  {
+    "PolicyId": "d0793b48-0edc-4296-a390-4c75d1bdfd71",
+    "Description": "Azure container registries are, by default, accessible from any network over the internet.<br> This poses a potential security risk as it leaves the registries vulnerable to threats.<br> To mitigate this, we recommend to restrict access to specific public IP addresses or address ranges.<br> If a registry lacks an IP/firewall rule or a configured virtual network, it will be flagged as an unhealthy resource.<br> Implementing network rules for container registries can significantly enhance their security posture.<br> Failure to do so may expose the registries to unauthorized access and potential cyber threats.<br>",
+    "Severity": "Medium",
+    "Remediation": "To enable VNet/Firewall rules for a registry: 1. In the Azure Portal, navigate to your registry in the Azure portal 2. Under Networking settings, on the Public access tab, select allow public access from 'Selected networks' instead of 'All Networks' 3. Under Firewall, enter a public IP address, such as the public IP address of a VM in a virtual network. Or, enter an address range in CIDR notation that contains the VM's IP address 4. Select save. For more information, see: https://aka.ms/acr/portal/public-network and https://aka.ms/acr/vnet."
+  },
+  {
+    "PolicyId": "0b15565f-aa9e-48ba-8619-45960f2c314d",
+    "Description": "Setting up email notifications for high severity security alerts ensures that subscription owners are promptly notified in the event of a potential breach.<br> If this is not enabled, owners may not be aware of critical security incidents in a timely manner, which could lead to severe consequences, including data loss or system compromise.<br> Therefore, it is highly recommend to enable this feature.<br>",
+    "Severity": "Medium",
+    "Remediation": "To configure email notifications: 1. From Defender for Cloud's <b>Environment settings</b> page, select the relevant subscription.<br>2. In the <b>Email notifications</b> page, select the recipients and notification types.<br>3. Select <b>Save</b>."
+  },
+  {
+    "PolicyId": "06a78e20-9358-41c9-923c-fb736d382a4d",
+    "Description": "This policy audits VMs that do not use managed disks",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "2a1a9cdf-e04d-429a-8416-3bfb72a1b26f",
+    "Description": "This method is preferred over IP-based filtering, which can leave your storage accounts vulnerable to threats if public IPs gain access.<br> If IP-based filtering is not disabled, your storage accounts could be exposed to potential threats, compromising the security of your data.<br>",
+    "Severity": "Medium",
+    "Remediation": "To protect your storage account from potential threats using virtual network rules: 1. In the Azure portal,  open your storage account. 2. From the left sidebar, select 'Networking'. 3.  From the 'Allow access from' section, select 'Selected networks'. 4. Add a Virtual network under the 'Virtual networks' section. Do not add allowed IP ranges/ or addresses in the firewall. This is to prevent public IPs from accessing your storage account. For details, see: https://aka.ms/storagenetworksecurity."
+  },
+  {
+    "PolicyId": "ac4a19c2-fa67-49b4-8ae5-0b2e78c49457",
+    "Description": "To provide granular filtering on the actions that users can perform, use Role-Based Access Control (RBAC) to manage permissions in Kubernetes Service Clusters and configure relevant authorization policies. For more information, see <a target='_blank' href='https://docs.microsoft.com/azure/aks/concepts-identity#role-based-access-controls-rbac'>Azure role-based access control</a>.",
+    "Severity": "High",
+    "Remediation": "To Use Role-Based Access Control (RBAC) you must recreate your Kubernetes Service cluster and enable RBAC during the creation process. Creating a Kubernetes Service with RBAC enabled can be done via the portal as follows:<br>1. Go to <a target='_blank' href='https://ms.portal.azure.com/#blade/HubsExtension/BrowseResourceBlade/resourceType/Microsoft.ContainerService%2FmanagedClusters'>Azure Kubernetes Services</a>.<br>2. Select 'Add' and enter your cluster's configuration.<br>3. In the 'Authentication' tab, verify that the 'Enable RBAC' setting is set to 'Yes'."
+  },
+  {
+    "PolicyId": "3657f5a0-770e-44a3-b44e-9431ba1e9735",
+    "Description": "It is important to enable encryption of Automation account variable assets when storing sensitive data.",
+    "Severity": "High",
+    "Remediation": "You should encrypt Automation Account Variables that store sensitive data. This step can only be taken at creation time.<br> If you have Automation Account Variables storing sensitive data that are not already encrypted, then you will need to delete them and recreate them as encrypted variables.<br> To apply encryption of the Automation account variable assets, in the Azure CLI - run the following command: Set-AzAutomationVariable -AutomationAccountName '{AutomationAccountName}' -Encrypted $true -Name '{VariableName}' -ResourceGroupName '{ResourceGroupName}' -Value '{Value}' <br> Read more <a href=\"https://docs.microsoft.com/powershell/module/az.automation/set-azautomationvariable?view=azps-1.4.0\">here</a>"
+  },
+  {
+    "PolicyId": "245fc9df-fa96-4414-9a0b-3738c2f7341c",
+    "Description": "Enable diagnostic logs in your Kubernetes services and retain them up to a year. This enables you to recreate activity trails for investigation purposes when a security incident occurs.",
+    "Severity": "Low",
+    "Remediation": "To enable diagnostics logs in one of your Kubernetes services: 1. Go to Kubernetes services and select one of your Kubernetes clusters. 2. From the left menu, open the diagnostic settings and select Add diagnostic setting. 3. Select one of the options to store the diagnostics logs and follow the instructions."
+  },
+  {
+    "PolicyId": "090c7b07-b4ed-4561-ad20-e9075f3ccaff",
+    "Description": "Container image vulnerability assessment scans your registry for commonly known vulnerabilities (CVEs) and provides a detailed vulnerability report for each image. Resolving vulnerabilities can greatly improve your security posture, ensuring images are safe to use prior to deployment.",
+    "Severity": "High",
+    "Remediation": "To resolve container image vulnerabilities: <br>1. Navigate to the relevant resource under the 'Unhealthy' section and select the container image you are looking to remediate. <br>2. Review the set of known vulnerabilities found by the scan by their severity. <br>3. Select a vulnerability to view its details and explicit remediation instructions. <br>4. Remediate the vulnerability using the provided instructions described in the 'Remediation' field. <br>5. Upload the new remediated image to your registry. Review scan results for the new image to verify the remediated vulnerabilities no longer exist. <br>6. Delete the old image with the vulnerabilities from your registry. <br>"
+  },
+  {
+    "PolicyId": "6d555dd1-86f2-4f1c-8ed7-5abae7c6cbab",
+    "Description": "Defender for Cloud identified that this Azure Function is not accessible only over HTTPS. This poses a risk of man-in-the-middle attacks where data in transit could be compromised. Use of HTTPS ensures server/service authentication and protects data in transit from network layer eavesdropping attacks.",
+    "Severity": "Medium",
+    "Remediation": "To redirect all HTTP traffic to HTTPS, we recommend the following steps:<br>1. In the Azure portal, navigate to your Function App.<br>2. From the left menu, select 'Configuration'.<br>3. Go to the 'General settings' tab.<br>4. Find the 'HTTPS Only' toggle and set it to 'On'.<br>5. Click 'Save' to apply the changes.<br><br>This setting ensures all traffic to your Function App is encrypted using TLS/SSL, protecting your data in transit from network layer eavesdropping attacks."
+  },
+  {
+    "PolicyId": "6edd7eda-6dd8-40f7-810d-67160c639cd9",
+    "Description": "Private links in a storage account are important for enforcing secure communication.<br> They provide private connectivity to the storage account, ensuring that data is securely transmitted and protected from potential threats.<br> If a private link connection is not used, the storage account may be exposed to risks such as data breaches or unauthorized access.<br>",
+    "Severity": "Medium",
+    "Remediation": "To enforce secure communications for your storage accounts, add a private endpoint as described here: https://aka.ms/connectprivatelytostorageaccount."
+  },
+  {
+    "PolicyId": "5744710e-cc2f-4ee8-8809-3b11e89f4bc9",
+    "Description": "Cross-Origin Resource Sharing (CORS) should not allow all domains to access your web application. Allow only required domains to interact with your web app.",
+    "Severity": "Low",
+    "Remediation": "To allow only required domains to interact with your web app, we recommend the following steps:<br>1. Go to the app service CORS page<br>2. Remove the \"*\" defined and instead specify explicit origins that should be allowed to make cross-origin calls<br>3. Click Save"
+  },
+  {
+    "PolicyId": "672fe5a1-2fcd-42d7-b85d-902b6e28c6ff",
+    "Description": "Install Guest Attestation extension on supported Linux virtual machines to allow Microsoft Defender for Cloud to proactively attest and monitor the boot integrity. Once installed, boot integrity will be attested via Remote Attestation. This assessment applies to Trusted Launch and Confidential Linux virtual machines.",
+    "Severity": "Low",
+    "Remediation": "To install Guest Attestation extension on supported Linux virtual machines: 1. In the Azure portal, open Cloud Shell. 2. Run the following Azure CLI command: 'az vm extension set --name GuestAttestation --publisher Microsoft.Azure.Security.LinuxAttestation --vm-name MyVM --resource-group MyResourceGroup'."
+  },
+  {
+    "PolicyId": "c3d20c29-b36d-48fe-808b-99a87530ad99",
+    "Description": "Microsoft Defender for Resource Manager automatically monitors the resource management operations in your organization. Defender for Cloud detects threats and alerts you about suspicious activity. Learn more in <a target=\"_blank\" href=\"https://docs.microsoft.com/azure/defender-for-cloud/defender-for-resource-manager-introduction?wt.mc_id=defenderforcloud_inproduct_portal_recoremediation\">Introduction to Microsoft Defender for Resource Manager</a>. Enabling this Defender plan results in charges. Learn about the pricing details per region on Defender for Cloud's pricing page: https://azure.microsoft.com/services/defender-for-cloud/#pricing.",
+    "Severity": "High",
+    "Remediation": "To enable Microsoft Defender for Resource Manager on your subscription: 1. From Defender for Cloud's <b>Environment settings</b> page, select the relevant subscription.<br>2. In the <b>Defender plans</b> page, set <b>Resource Manager</b> to <b>On</b>."
+  },
+  {
+    "PolicyId": "b6e2945c-0b7b-40f5-9233-7a5323b5cdc6",
+    "Description": "Network Watcher is a regional service that enables you to monitor and diagnose conditions at a network scenario level in, to, and from Azure. Scenario level monitoring enables you to diagnose problems at an end-to-end network level view. Network diagnostic and visualization tools available with Network Watcher help you understand, diagnose, and gain insights to your network in Azure.",
+    "Severity": "Low",
+    "Remediation": "To enable Network Watcher: 1. Navigate to the Network Watcher page on the Azure portal 2. Select the relevant subscription and click on the region drop down 3. For any regions that are listed as Disabled, enable them by selecting \"Enable network watcher\" in the context menu For more information, visit here: https://docs.microsoft.com/azure/network-watcher/network-watcher-create"
+  },
+  {
+    "PolicyId": "013e242c-8828-4970-87b3-ab247555486d",
+    "Description": "Azure Backup is a cost-effective data protection solution native to Azure that safeguards data on Azure virtual machines.<br> It creates recovery points stored in geo-redundant recovery vaults, allowing for the restoration of either the entire VM or specific files.<br> If Azure Backup is not enabled, data loss may occur without the possibility of recovery, posing a significant risk to business continuity and data integrity.<br>",
+    "Severity": "Low",
+    "Remediation": "1. To enable Azure Backup for a virtual machine, navigate to the virtual machine on the Azure portal and select 'Backup' from the menu. In the screen that appears, choose whether to backup the machine to a new or existing Recovery Services vault in the same location and subscription. Learn more at https://aka.ms/AzureVMBackupDoc 2. To enable Azure Backup for multiple virtual machines, assign the policy 'Configure backup on VMs of a location to an existing central Vault in the same location' to the relevant scope. This policy can be assigned to one subscription-location pair at a time. Learn more at http://aka.ms/AzureBackupVMGovernance. Charges are based on the number and size of VMs being protected. Learn more about pricing at https://azure.microsoft.com/pricing/details/backup/"
+  },
+  {
+    "PolicyId": "e9ac8f8e-ce22-4355-8f04-99b911d6be52",
+    "Description": "Accounts with read permissions that have been provisioned outside of the Azure Active Directory tenant (different domain names), should be removed from your Azure resources.<br> These guest accounts are not managed to the same standards as enterprise tenant identities.<br> This makes them potential targets for threat actors looking to find ways to access your data without being noticed.<br> By removing these accounts, you can reduce the risk of unauthorized data access and potential breaches.<br>",
+    "Severity": "High",
+    "Remediation": "Review the list of guest accounts that require access removal on the Accounts section. Select an account to view its role definitions and locate source scope. If you accept the risk for a specific account, use the exempt capability to exclude it from evaluation.<br><ol><li>Go to the <strong>Azure portal</strong>.</li><li>Open <strong>Access control (IAM)</strong> at a scope, such as management group, subscription, resource group, or resource, where the guest user has a role assignment.</li><li>Click the <strong>Role assignments</strong> tab to view all the role assignments.</li><li>In the list of role assignments, add a checkmark next to the guest user with the role assignment you want to remove.</li><li>Click <strong>Remove</strong>. In the remove role assignment message that appears, click <strong>Yes</strong>.</li></ol>"
+  },
+  {
+    "PolicyId": "",
+    "Description": "Guest attestation is a process that assesses the trustworthiness of boot components in virtual machines, aiming to detect potential compromises such as bootkit or rootkit infections.<br> This is achieved by sending a trusted log to an attestation server.<br> This recommendation is particularly applicable to Trusted Launch and Confidential virtual machines that have the Guest Attestation extension installed.<br> If the guest attestation status is not healthy, it indicates potential security threats that could compromise the integrity and security of the virtual machines.<br>",
+    "Severity": "Medium",
+    "Remediation": "1. Scan your machine to ensure it isn't infected with malicious software.<br>2. Verify across your organization whether components of your operating system have been manually replaced.<br>3. Verify that a TPM device is installed on your machine: on Windows, run the PowerShell command \"Get-tpm\" as admin, and on Linux, use \"ls /dev/tpm0\" (with \"/dev/tpm0\" returning).<br>4. Remove any untrusted software or drivers with admin access.<br>5. Restart your machine in normal mode.<br>6. If all else fails, securely back up your data and create a new machine from a known-good image."
+  },
+  {
+    "PolicyId": "bd352bd5-2853-4985-bf0d-73806b4a5744",
+    "Description": "Enabling IP forwarding on a virtual machine's NIC allows the machine to receive traffic addressed to other destinations. IP forwarding is rarely required (e.g., when using the VM as a network virtual appliance), and therefore, this should be reviewed by the network security team.",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "b54ed75b-3e1a-44ac-a333-05ba39b99ff0",
+    "Description": "Perform Client authentication only via Azure Active Directory in Service Fabric",
+    "Severity": "High",
+    "Remediation": "To enable client authentication using Azure Active Directory follow the instructions to <a target='_blank' href='https://docs.microsoft.com/azure/service-fabric/service-fabric-cluster-creation-setup-aad'>Set up Azure Active Directory for client authentication</a>."
+  },
+  {
+    "PolicyId": "3b980d31-7904-4bb7-8575-5665739a8052",
+    "Description": "This policy audits specific Security operations with no activity log alerts configured.",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "2c89a2e5-7285-40fe-afe0-ae8654b92fab",
+    "Description": "This policy is deprecated. This policy audits any network security rule that allows SSH access from Internet",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "a1181c5f-672a-477a-979a-7d58aa086233",
+    "Description": "The standard pricing tier enables threat detection for networks and virtual machines, providing threat intelligence, anomaly detection, and behavior analytics in Azure Security Center",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "b954148f-4c11-4c38-8221-be76711e194a",
+    "Description": "This policy audits specific Administrative operations with no activity log alerts configured.",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "c26596ff-4d70-4e6a-9a30-c2506bd2f80c",
+    "Description": "To reduce attack surface of your container, restrict Linux capabilities and grant specific privileges to containers without granting all the privileges of the root user. We recommend dropping all capabilities, then adding those that are required",
+    "Severity": "Medium",
+    "Remediation": "<br>1. Make sure lists of dropped capabilities and allowed capabilities are configured, via the security policy parameters. Recommend to set parameter 'Required drop capabilities' as [\"ALL\"] to enforce to drop all capabilities. The recommendation by default will only block to add capacities.<br>2. From the Unhealthy resources tab, select the cluster. Defender for Cloud lists the running containers with capabilities outside the configured list.<br>3. Limit the containers' Linux capabilities. To add or remove Linux capabilities for a container, include a capabilities section in the securityContext section of the container manifest with the relevant capabilities set e.g. Drop: ALL ; add: [\"NET_ADMIN\", \"SYS_TIME\"].<br>4. After making your changes, redeploy the pod with the updated capabilities."
+  },
+  {
+    "PolicyId": "22730e10-96f6-4aac-ad84-9383d35b5917",
+    "Description": "Open remote management ports are exposing your VM to a high level of risk from Internet-based attacks. These attacks attempt to brute force credentials to gain admin access to the machine.",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "98728c90-32c7-4049-8429-847dc0f4fe37",
+    "Description": "Secrets should have a defined expiration date and not be permanent. Secrets that are valid forever provide a potential attacker with more time to compromise them. It is a recommended security practice to set expiration dates on secrets.",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "83a214f7-d01a-484b-91a9-ed54470c9a6a",
+    "Description": "Enable logs and retain them for up to a year. This enables you to recreate activity trails for investigation purposes when a security incident occurs or your network is compromised.",
+    "Severity": "Low",
+    "Remediation": "To enable Event Hub diagnostics:<br>1. Go to the Event Hub namespace.<br>2. Click <b>Diagnostic settings</b> and then click <b>Turn on diagnostics</b>.<br>3. Select one of the options to store the diagnostics logs and follow the instructions. <br>Note : We recommend setting a retention for the logs. If you select the storage account option , make sure to set the retention to 1 year."
+  },
+  {
+    "PolicyId": "5c607a2e-c700-4744-8254-d77e7c9eb5e4",
+    "Description": "This policy definition is no longer the recommended way to achieve its intent. Instead of continuing to use this policy, we recommend you assign this replacement policy with policy ID 94e1c2ac-cbbe-4cac-a2b5-389c812dee87. Learn more about policy definition deprecation at aka.ms/policydefdeprecation",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "152b15f7-8e1f-4c1f-ab71-8c010ba5dbc0",
+    "Description": "Cryptographic keys should have a defined expiration date and not be permanent. Keys that are valid forever provide a potential attacker with more time to compromise the key. It is a recommended security practice to set expiration dates on cryptographic keys.",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "ef2a8f2a-b3d9-49cd-a8a8-9a3aaaf647d9",
+    "Description": "Vulnerability assessment can discover, track, and help you remediate potential database vulnerabilities.",
+    "Severity": "High",
+    "Remediation": "To enable vulnerability assessment on SQL servers:<br>1. Select the SQL server<br>2. Open 'Microsoft Defender for Cloud' under 'Security'<br>3. Make sure Microsoft Defender for Cloud's status is 'enabled at the server-level' or 'enabled at the subscription-level'<br>4. Open '(Configure)'<br>5. If a warning appears that vulnerability assessment is not configured then click on the 'Enable' button to remediate.<br>For more information: https://aka.ms/SQLVANewExperienceTroubleshooting<br>6. Run a manual scan on one of your databases. The recommendation will be remediated once the first database scan results appear"
+  },
+  {
+    "PolicyId": "e3576e28-8b17-4677-84c3-db2990658d64",
+    "Description": "This policy definition is no longer the recommended way to achieve its intent. Instead of continuing to use this policy, we recommend you assign this replacement policy with policy ID 81b3ccb4-e6e8-4e4a-8d05-5df25cd29fd4. Learn more about policy definition deprecation at aka.ms/policydefdeprecation",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "1b8ca024-1d5c-4dec-8995-b1a932b41780",
+    "Description": "Disabling the public network access property improves security by ensuring your Azure SQL Database can only be accessed from a private endpoint. This configuration denies all logins that match IP or virtual network based firewall rules.",
+    "Severity": "Medium",
+    "Remediation": "To disable Public Network Access: 1. Open Azure SQL Database and browse to the server blade 2. Navigate to Security --> Firewalls and virtual networks blade via the navigation menu on the left. 3. Select Deny Public Network Access control and change the value to Yes."
+  },
+  {
+    "PolicyId": "df49d893-a74c-421d-bc95-c663042e5b80",
+    "Description": "Containers should run with a read only root file system in your Kubernetes cluster. Immutable filesystem protects containers from changes at run-time with malicious binaries being added to PATH.",
+    "Severity": "Medium",
+    "Remediation": "<br>1. From the Unhealthy resources tab, select the cluster. Defender for Cloud lists the pods running containers without read only root file system.<br>2. For these pods, set the readOnlyRootFilesystem flag to 'true' on the security context of the container's spec.<br>3. After making your changes, redeploy the pod with the updated spec."
+  },
+  {
+    "PolicyId": "1a4e592a-6a6e-44a5-9814-e36264ca96e7",
+    "Description": "This policy ensures that a log profile collects logs for categories 'write,' 'delete,' and 'action'",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "423dd1ba-798e-40e4-9c4d-b6902674b423",
+    "Description": "Disable automounting API credentials to prevent a potentially compromised Pod resource to run API commands against Kubernetes clusters. For more information, see https://aka.ms/kubepolicydoc.",
+    "Severity": "High",
+    "Remediation": "From the unhealthy resources tab, select the cluster. Defender for Cloud lists the pods missing the automountServiceAccountToken: false flag. There are multiple ways to opt out of automounting API credentials for a service account. To opt out of automounting API credentials for a single pod, set automountServiceAccountToken: false in PodSpec. After making your changes, redeploy your updated pod or service account."
+  },
+  {
+    "PolicyId": "428256e6-1fac-4f48-a757-df34c2b3336d",
+    "Description": "Enable logs and retain them for up to a year. This enables you to recreate activity trails for investigation purposes when a security incident occurs or your network is compromised.",
+    "Severity": "Low",
+    "Remediation": "To enable Batch diagnostics:<br>1. Go to Batch and click on your subscription.<br>2. Click <b>Diagnostic settings</b> and then click <b>Turn on diagnostics</b>.<br>3. Select one of the options to store the diagnostics logs and follow the instructions. <br>Note : We recommend setting a retention for the logs. If you select the storage account option , make sure to set the retention to 1 year."
+  },
+  {
+    "PolicyId": "22bee202-a82f-4305-9a2a-6d7f44d4dedb",
+    "Description": "Enable only connections via SSL to Redis Cache. Use of secure connections ensures authentication between the server and the service and protects data in transit from network layer attacks such as man-in-the-middle, eavesdropping, and session-hijacking.",
+    "Severity": "High",
+    "Remediation": "To enable only SSL connections to your Redis Cache, we recommend the following steps:<br>1. Go to the Redis Caches, and select your redis cache.<br>2. Select 'Advanced settings'.<br>3. For 'Allow access only via SSL', click 'Yes' and then click 'Save'."
+  },
+  {
+    "PolicyId": "abfb4388-5bf4-4ad7-ba82-2cd2f41ceae9",
+    "Description": "Microsoft Defender for SQL is a unified package that provides advanced SQL security capabilities. It surfaces and mitigates potential database vulnerabilities, and detects anomalous activities that could indicate a threat to your database. Microsoft Defender for SQL is billed as shown on <a target=\"_blank\" href=\"https://aka.ms/pricing-security-center\">pricing details per region</a>.",
+    "Severity": "High",
+    "Remediation": "To enable Microsoft Defender for SQL on SQL servers: 1. Select the SQL server. 2. Under 'Defender for Cloud', set Microsoft Defender for SQL to 'On'. 3. Under 'Vulnerability Assessment Settings', configure a storage account for storing vulnerability assessment scan results and set 'Periodic recurring scans' to 'On'. 4. Select 'Save'. <br>Note: Microsoft Defender for SQL is billed as shown on <a target=\"_blank\" href=\"https://aka.ms/pricing-security-center\">pricing details per region</a>."
+  },
+  {
+    "PolicyId": "e345eecc-fa47-480f-9e88-67dcc122b164",
+    "Description": "Enforcing CPU and memory limits prevents resource exhaustion attacks (a form of denial of service attack).<p>We recommend setting limits for containers to ensure the runtime prevents the container from using more than the configured resource limit.</p>",
+    "Severity": "Medium",
+    "Remediation": "From the 'Unhealthy resources' tab, select the cluster. Defender for Cloud lists the pods without CPU and memory limits. To control a pod's limits, set quotas at the container level. Each container of a pod can specify one or both of the following:<ul><li>spec.containers[].resources.limits.cpu</li><li>spec.containers[].resources.limits.memory</li></ul><p>After making your changes, redeploy the pod with the new limits.</p><p>Note: Although requests and limits can only be specified on individual containers, it is convenient to talk about pod resource limits. A Pod resource limit is the sum of the resource limits for all the containers in the pod. <a href='https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#resource-requests-and-limits-of-pod-and-container'>Learn more</a>.</p>"
+  },
+  {
+    "PolicyId": "1c6e92c9-99f0-4e55-9cf2-0c234dc48f99",
+    "Description": "Containers shouldn't run with privilege escalation to root in your Kubernetes cluster.<br>The AllowPrivilegeEscalation attribute controls whether a process can gain more privileges than its parent process.",
+    "Severity": "Medium",
+    "Remediation": "<br>1. From the Unhealthy resources tab, select the cluster. Defender for Cloud lists the pods running containers with privilege escalation to root in your Kubernetes cluster.<br>2. For these pods, set the AllowPrivilegeEscalation flag to 'false' on the security context of the container's spec.<br>3. After making your changes, redeploy the pod with the updated spec."
+  },
+  {
+    "PolicyId": "bd876905-5b84-4f73-ab2d-2e7a7c4568d9",
+    "Description": "To ensure periodic assessments for missing system updates are triggered automatically every 24 hours, the AssessmentMode property should be set to 'AutomaticByPlatform'. Learn more about AssessmentMode property for Windows: https://aka.ms/computevm-windowspatchassessmentmode, for Linux: https://aka.ms/computevm-linuxpatchassessmentmode.",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "5f76cf89-fbf2-47fd-a3f4-b891fa780b60",
+    "Description": "This policy definition is no longer the recommended way to achieve its intent. Instead of continuing to use this policy, we recommend you assign this replacement policy with policy ID e9ac8f8e-ce22-4355-8f04-99b911d6be52. Learn more about policy definition deprecation at aka.ms/policydefdeprecation",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "4da35fc9-c9e7-4960-aec9-797fe7d9051d",
+    "Description": "Microsoft Defender for servers provides real-time threat protection for your server workloads and generates hardening recommendations as well as alerts about suspicious activities.<br>You can use this information to quickly remediate security issues and improve the security of your servers.<br><br>Important: Remediating this recommendation will result in charges for protecting your servers. If you don't have any servers in this subscription, no charges will be incurred.<br>If you create any servers on this subscription in the future, they will automatically be protected and charges will begin at that time.<br>Learn more in <a target=\"_blank\" href=\"https://docs.microsoft.com/azure/defender-for-cloud/defender-for-servers-introduction?wt.mc_id=defenderforcloud_inproduct_portal_recoremediation\">Introduction to Microsoft Defender for servers</a>.",
+    "Severity": "High",
+    "Remediation": "To enable this plan on all servers in a subscription:<br>1. From Defender for Cloud's <b>Environment settings</b> page, select the relevant subscription.<br>2. In the <b>Defender plans</b> page, set <b>Servers</b> to <b>On</b>."
+  },
+  {
+    "PolicyId": "bb91dfba-c30d-4263-9add-9c2384e659a6",
+    "Description": "Protect your non-internet-facing virtual machines from potential threats by restricting access with network security groups (NSG). Learn more about controlling traffic with NSGs at https://aka.ms/nsg-doc",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "9297c21d-2ed6-4474-b48f-163f75654ce3",
+    "Description": "This policy definition is no longer the recommended way to achieve its intent. Instead of continuing to use this policy, we recommend you assign this replacement policy with policy ID 931e118d-50a1-4457-a5e4-78550e086c52. Learn more about policy definition deprecation at aka.ms/policydefdeprecation",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "fa498b91-8a7e-4710-9578-da944c68d1fe",
+    "Description": "Disabling local authentication methods and requiring Microsoft Entra authentication improves security by ensuring that Azure Database for PostgreSQL flexible server can be accessed by Microsoft Entra identities only.",
+    "Severity": "Medium",
+    "Remediation": "To configure Microsoft Entra authentication for Azure Database for PostgreSQL flexible server: 1. In the Azure portal, open your Azure Database for PostgreSQL flexible server. 2. Select 'Authentication' on the left pane. 3. In 'Assign access to' under the 'Authentication' section select the 'Microsoft Entra authentication only' option and select 'Save'. 5. Assign an Entra admin under the 'Microsoft Entra Admins' section and select 'Save'. For more information see https://aka.ms/postgresqlflexibleserverentraauth"
+  },
+  {
+    "PolicyId": "95edb821-ddaf-4404-9732-666045e056b4",
+    "Description": "To prevent unrestricted host access, avoid privileged containers whenever possible.<p>Privileged containers have all of the root capabilities of a host machine. They can be used as entry points for attacks and to spread malicious code or malware to compromised applications, hosts and networks.</p>",
+    "Severity": "Medium",
+    "Remediation": "From the 'Unhealthy resources' tab, select the cluster. Defender for Cloud lists the pods running privileged containers.<p>For these pods, set the privileged flag to 'false' or remove this property on the <a href='https://kubernetes.io/docs/tasks/configure-pod-container/security-context/'>security context</a> of the container's spec. After making your changes, redeploy the pod with the updated spec.</p>"
+  },
+  {
+    "PolicyId": "7796937f-307b-4598-941c-67d3a05ebfe7",
+    "Description": "This policy ensures if a log profile is enabled for exporting activity logs. It audits if there is no log profile created to export the logs either to a storage account or to an event hub.",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "89099bee-89e0-4b26-a5f4-165451757743",
+    "Description": "SQL servers should be configured with an audit log retention period of at least 90 days.<br>\nThis is to ensure that audit logs are available for a sufficient period of time for review and analysis in case of any security incidents.<br>\nIf the retention period is less than 90 days, there may not be enough data available for a thorough investigation, potentially hindering the identification and resolution of security issues.<br>\nTherefore, we recommend setting the audit retention for SQL servers to a minimum of 90 days.<br>",
+    "Severity": "Low",
+    "Remediation": "To configure auditing retention on your Azure SQL server or Azure Synapse server:<br>1.From the Azure portal, select the Azure SQL Server or Azure Synapse resource. 2.From the menu, select Auditing. 3.Select Storage details. 4.To set a new retention period of 90 days or higher, manually enter a value or move the slider for Retention (Days). 5.Select OK."
+  },
+  {
+    "PolicyId": "c0e996f8-39cf-4af9-9f45-83fbde810432",
+    "Description": "This policy governs the virtual machine extensions that are not approved.",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "c9d007d0-c057-4772-b18c-01e546713bcd",
+    "Description": "Some Microsoft services that interact with storage accounts operate from networks that can't be granted access through network rules. To help this type of service work as intended, allow the set of trusted Microsoft services to bypass the network rules. These services will then use strong authentication to access the storage account.",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "e372f825-a257-4fb8-9175-797a8a8627d6",
+    "Description": "This policy is deprecated. This policy audits any network security rule that allows RDP access from Internet",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "ef619a2c-cc4d-4d03-b2ba-8c94a834d85b",
+    "Description": "Azure Virtual Network deployment provides enhanced security, isolation and allows you to place your API Management service in a non-internet routable network that you control access to. These networks can then be connected to your on-premises networks using various VPN technologies, which enables access to your backend services within the network and/or on-premises. The developer portal and API gateway, can be configured to be accessible either from the Internet or only within the virtual network.",
+    "Severity": "Medium",
+    "Remediation": "To enable Virtual Network on API Management Service: 1. In the Azure portal, open API Management services, 2. Select the desired service from the list, and open the \"Virtual Network\" page, 3. Setup virtual network along with desired type of virtual network. Learn more about configuring virtual network for API Management Services at https://aka.ms/apim-vnet"
+  },
+  {
+    "PolicyId": "7698e800-9299-47a6-b3b6-5a0fee576eed",
+    "Description": "Private endpoint connections enforce secure communication by enabling private connectivity to Azure SQL Database.",
+    "Severity": "Medium",
+    "Remediation": "To enable Private Endpoint Connections: 1. Open Azure SQL Database and browse to the server blade 2. Navigate to Security --> Private endpoint connections blade via the navigation menu 3.  Select the \"+ Private Endpoint\" button 4. Follow the instructions here: https://docs.microsoft.com/azure/azure-sql/database/private-endpoint-overview#how-to-set-up-private-link-for-azure-sql-database."
+  },
+  {
+    "PolicyId": "617c02be-7f02-4efd-8836-3180d47b6c68",
+    "Description": "Service Fabric provides three levels of protection (None, Sign and EncryptAndSign) for node-to-node communication using a primary cluster certificate. Set the protection level to ensure that all node-to-node messages are encrypted and digitally signed.",
+    "Severity": "High",
+    "Remediation": "To set 'ClusterProtectionLevel' inside Service Fabric ARM template to 'EncryptAndSign':<br>1. Go to the Service fabric cluster.<br>2. Click on 'Custom fabric settings'.<br>3. Click 'Add new', set the 'Security' section and update the 'ClusterProtectionLevel' property to 'EncryptAndSign'."
+  },
+  {
+    "PolicyId": "47a1ee2f-2a2a-4576-bf2a-e0e36709c2b8",
+    "Description": "To protect against privilege escalation outside the container, avoid pod access to sensitive host namespaces (host process ID and host IPC) in a Kubernetes cluster.",
+    "Severity": "Medium",
+    "Remediation": "<br>1. From the Unhealthy resources tab, select the cluster. Defender for Cloud lists the pods sharing host process ID or host IPC.<br>2. Set the host process ID and host IPC to 'false' on the pod's spec.<br>3. After making your changes, redeploy the pod with the updated spec."
+  },
+  {
+    "PolicyId": "feedbf84-6b99-488c-acc2-71c829aa5ffc",
+    "Description": "The SQL Vulnerability Assessment scanner identifies security vulnerabilities in databases. These vulnerabilitiess include misconfigurations, excessive permissions, and unprotected sensitive data.<br> If these vulnerabilities are not addressed, they could potentially be exploited, leading to unauthorized access or data breaches.<br>",
+    "Severity": "High",
+    "Remediation": "To remediate SQL vulnerabilities and mitigate risks:<br>1. Navigate to a database in the Unhealthy databases list.<br>2. Review the set of Failed security checks found by the scan, which are sorted from high to low risk.<br>3. Select a vulnerability to view its details and explicit remediation instructions and scripts<br>4. Either remediate the vulnerability using the provided script, or set the result as an acceptable baseline for the check so that it will be considered passing in subsequent scans."
+  },
+  {
+    "PolicyId": "ca610c1d-041c-4332-9d88-7ed3094967c7",
+    "Description": "Azure Private Link is a service that allows your virtual network to connect to Azure services without using a public IP address.<br> This enhances security by reducing exposure to potential threats.<br> By mapping private endpoints to your app configuration instances, data leakage risks are minimized.<br> If not used, your app configuration may be exposed to potential data breaches.<br> Therefore, we recommend using Azure Private Link for App Configuration.<br>",
+    "Severity": "Medium",
+    "Remediation": "To enable private link for Azure App Configuration: 1. In the Azure portal, open the App Configuration instance. 2. Navigate to Settings --> Private endpoint connections 3. Click on Add and configure the private endpoint. For details, see https://aka.ms/appconfig/private-endpoint"
+  },
+  {
+    "PolicyId": "c5447c04-a4d7-4ba8-a263-c9ee321a6858",
+    "Description": "This policy audits specific Policy operations with no activity log alerts configured.",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "511f5417-5d12-434d-ab2e-816901e72a5e",
+    "Description": "Containers running on Kubernetes clusters should be limited to allowed AppArmor profiles only.<br>;AppArmor (Application Armor) is a Linux security module that protects an operating system and its applications from security threats. To use it, a system administrator associates an AppArmor security profile with each program.",
+    "Severity": "High",
+    "Remediation": "<br>1. Ensure a list of AppArmor profiles containers are allowed to use is configured, via the security policy parameter 'Allowed AppArmor profiles'.<br>2. From the Unhealthy resources tab, select the cluster. Defender for Cloud lists the running pods with AppArmor profile violating the configured list.<br>3. Update AppArmor annotation in the Pod's metadata and redeploy the pod with the updated spec."
+  },
+  {
+    "PolicyId": "f8456c1c-aa66-4dfb-861a-25d127b775c9",
+    "Description": "This policy definition is no longer the recommended way to achieve its intent. Instead of continuing to use this policy, we recommend you assign this replacement policy with policy ID 339353f6-2387-4a45-abe4-7f529d121046. Learn more about policy definition deprecation at aka.ms/policydefdeprecation",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "febd0533-8e55-448f-b837-bd0e06f16469",
+    "Description": "Images running on your Kubernetes cluster should come from known and monitored container image registries. Trusted registries reduce your cluster's exposure risk by limiting the potential for the introduction of unknown vulnerabilities, security issues and malicious images.",
+    "Severity": "High",
+    "Remediation": "<ol><li> Ensure a regex, defining your organization private registries is configured, via the security policy parameter 'Allowed registry or registries regex'.</li><li>From the 'Unhealthy resources' tab, select the cluster. Defender for Cloud lists the pods running images from untrusted registries. If you see a pod running an unfamiliar image, remove it and report the incident to your security admin. Otherwise, move all images to a trusted private registry and redeploy the pods with the updated registry. </li></ol>"
+  },
+  {
+    "PolicyId": "ae89ebca-1c92-4898-ac2c-9f63decb045c",
+    "Description": "To ensure secure configurations of in-guest settings of your machine, install the Guest Configuration extension. In-guest settings that the extension monitors include the configuration of the operating system, application configuration or presence, and environment settings. Once installed, in-guest policies will be available such as 'Windows Exploit guard should be enabled'. Learn more at https://aka.ms/gcpol.",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "a6fb4358-5bf4-4ad7-ba82-2cd2f41ce5e9",
+    "Description": "Enable auditing on your SQL Server to track database activities across all databases on the server and save them in an audit log.",
+    "Severity": "Low",
+    "Remediation": "To enable SQL server auditing:<br>1. Go to 'SQL servers' page in the Azure portal and select your SQL server.<br>2. From the top left menu, select 'Auditing' and choose 'Enable Azure SQL Auditing'.<br>3. Select one of the options to store the Audit logs and follow the instructions.<br>4. Select 'Save'."
+  },
+  {
+    "PolicyId": "41388f1c-2db0-4c25-95b2-35d7f5ccbfa9",
+    "Description": "This policy audits the Azure Monitor log profile which does not export activities from all Azure supported regions including global.",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "f6de0be7-9a8a-4b8a-b349-43cf02d22f7c",
+    "Description": "Protect your virtual machines from potential threats by restricting access to them with network security groups (NSG). Learn more about controlling traffic with NSGs at https://aka.ms/nsg-doc",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "f06ddb64-5fa3-4b77-b166-acb36f7f6042",
+    "Description": "Containers should not run as root. Even inside a container, root access can lead to privilege escalation if other misconfigurations exist. Running as a non-root user reduces the impact of a potential compromise.",
+    "Severity": "High",
+    "Remediation": "<br>1. In the <b>Unhealthy resources</b> tab, select the affected cluster to view non-compliant pods.<br>2. Set <code>securityContext.runAsNonRoot: true</code>, or define non-zero <code>runAsUser</code> and <code>runAsGroup</code> values in the pod or container spec.<br>3. Redeploy the workloads with the updated configuration."
+  },
+  {
+    "PolicyId": "d2e7ea85-6b44-4317-a0be-1b951587f626",
+    "Description": "To reduce the attack surface of your containers, restrict CAP_SYS_ADMIN Linux capabilities. For more information, see https://aka.ms/kubepolicydoc.",
+    "Severity": "High",
+    "Remediation": "Defender for Cloud lists the pods running containers that have the CAP_SYS_ADMIN Linux security capability. To remove containers' CAP_SYS_ADMIN Linux security capabilities: 1. From the unhealthy resources tab, select the cluster. 2. Insert a capabilities section in the securityContext section of the container manifest with Drop: SYS_ADMIN. 3. After making your changes, redeploy the pod with the updated capabilities"
+  },
+  {
+    "PolicyId": "d26f7642-7545-4e18-9b75-8c9bbdee3a9a",
+    "Description": "The Guest Configuration extension requires a system assigned managed identity. Azure virtual machines in the scope of this policy will be non-compliant when they have the Guest Configuration extension installed but do not have a system assigned managed identity. Learn more at https://aka.ms/gcpol",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "233a2a17-77ca-4fb1-9b6b-69223d272a44",
+    "Description": "To reduce the attack surface of your Kubernetes cluster, restrict access to the cluster by limiting services access to the configured ports.",
+    "Severity": "Medium",
+    "Remediation": "<ol><li>Ensure a list of ports on which your services are allowed to listen, is configured, via the security policy parameter 'Allowed service ports list in Kubernetes cluster'.</li><li>From the 'Unhealthy resources' tab, select the cluster. Defender for Cloud lists the services which listen on ports outside the configured list.</li><li>Limit the services' ports. After making your changes, redeploy the services with the updated ports.</li></ol>"
+  },
+  {
+    "PolicyId": "d31e5c31-63b2-4f12-887b-e49456834fa1",
+    "Description": "Microsoft Defender for SQL is a unified package that provides advanced SQL security capabilities. It identifies potential database vulnerabilities, helps you mitigate those vulnerabilities, and detects anomalous activities that could indicate compromises to your database. Microsoft Defender for SQL is billed as shown on <a target=\"_blank\" href=\"https://aka.ms/pricing-defender-for-cloud\">pricing details per region</a>.",
+    "Severity": "High",
+    "Remediation": "To enable Microsoft Defender for SQL on Synapse workspaces: 1. In the Azure portal, open the SQL Synapse workspace. 2. Under 'Defender for Cloud', set Microsoft Defender for SQL to 'On'. 3. Under 'Vulnerability Assessment Settings', configure a storage account for storing vulnerability assessment scan results and set 'Periodic recurring scans' to 'On'. 4. Select 'Save'. Note: Microsoft Defender for SQL is billed as shown on <a target=\"_blank\" href=\"https://aka.ms/pricing-defender-for-cloud\">pricing details per region</a>."
+  },
+  {
+    "PolicyId": "5b9159ae-1701-4a6f-9a7a-aa9c8ddd0580",
+    "Description": "Using customer-managed keys to encrypt data at rest provides more control over the key lifecycle, including rotation and management, and is often required to meet compliance standards.<br> This is not assessed by default and should only be applied when required by compliance or restrictive policy requirements.<br> If not enabled, the data will be encrypted using platform-managed keys.<br> This is particularly relevant for organizations with related compliance requirements.<br>To implement this, update the 'Effect' parameter in the Security Policy for the applicable scope.<br>",
+    "Severity": "Low",
+    "Remediation": "Azure automatically encrypts registry Contents. To encrypt a registry using a customer-managed key (CMK): 1. Create a user-assigned managed identity. 2. Create a Key Vault with soft delete and purge protection enabled. 3. Give the Managed Identity (Get, Unwrap and Wrap) Key Permissions to the key vault by adding a key vault Access Policy. 4. Create a key for encryption. 5. Create the registry: enable customer-managed key, add the managed identity, and provid the created key's version. For more information, see: https://aka.ms/acr/cmk"
+  },
+  {
+    "PolicyId": "1c988dd6-ade4-430f-a608-2a3e5b0a6d38",
+    "Description": "Microsoft Defender for Containers provides hardening, vulnerability assessment and run-time protections for your Azure, hybrid, and multi-cloud Kubernetes environments.",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "aa633080-8b72-40c4-a2d7-d00c03e80bed",
+    "Description": "This policy definition is no longer the recommended way to achieve its intent. Instead of continuing to use this policy, we recommend you assign this replacement policy with policy ID e3e008c3-56b9-4133-8fd7-d3347377402a. Learn more about policy definition deprecation at aka.ms/policydefdeprecation",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "b02aacc0-b073-424e-8298-42b22829ee0a",
+    "Description": "This policy audits the activity log if the retention is not set for 365 days or forever (retention days set to 0).",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "4b90e17e-8448-49db-875e-bd83fb6f804f",
+    "Description": "Azure Private Link is a service that allows your virtual network to connect to Azure services without using a public IP address.<br> This enhances security by handling the connectivity over the Azure backbone network.<br> By using private endpoints mapped to your topics, you can protect against data leakage risks.<br> Therefore, we recommend using private link for Azure Event Grid topics to ensure secure and private connectivity.<br>",
+    "Severity": "Medium",
+    "Remediation": "To enable private link connections for your Azure Event Grid Topic resource: 1. In the Azure portal, find your Event Grid Topic resource. 2. Navigate to Settings --> Networking, 3. Select \"+ Public network access\" and choose \"+ Private endpoints only\" to restrict access only via private endpoint connections, 4. Select \"+ Private endpoint connections\" to configure the values. For details, see https://aka.ms/asrs/privatelink."
+  },
+  {
+    "PolicyId": "10ee2ea2-fb4d-45b8-a7e9-a2e770044cd9",
+    "Description": "This policy is deprecated.",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "1b7aa243-30e4-4c9e-bca8-d0d3022b634a",
+    "Description": "Vulnerability assessment can discover, track, and help you remediate potential database vulnerabilities.",
+    "Severity": "High",
+    "Remediation": "To enable vulnerability assessment on a managed instance:<br>1. Select the SQL managed instance.<br>2. Make sure that 'Advanced data security' is set to 'On'.<br>3. Under 'Vulnerability assessment settings', set 'Periodic recurring scans' to 'On', and configure a storage account for storing vulnerability assessment scan results.<br>4. Select 'Save'."
+  },
+  {
+    "PolicyId": "1a5b4dca-0b6f-4cf5-907c-56316bc1bf3d",
+    "Description": "Use of HTTPS ensures authentication and protects data in transit from network layer eavesdropping attacks. This capability is currently generally available for Kubernetes Service (AKS), and in preview for AKS Engine and Azure Arc-enabled Kubernetes. For more info, visit https://aka.ms/kubepolicydoc",
+    "Severity": "High",
+    "Remediation": "From the unhealthy resources tab, select the cluster. Defender for Cloud lists the ingress objects that are accessible without HTTPS. 1. If the ingress controlled by nginx ingress controller, must first set annotation \"nginx.ingress.kubernetes.io/force-ssl-redirect\"=true. 2. Add the Transport Layer Security (TLS) configuration to your ingress manifest. After making your changes, redeploy the updated ingress object."
+  },
+  {
+    "PolicyId": "6fac406b-40ca-413b-bf8e-0bf964659c25",
+    "Description": "Using customer-managed keys to encrypt data at rest provides more control over the key lifecycle, including rotation and management, and the ability to cryptographically erase data. It is often required to meet compliance standards.<br> This is not assessed by default and should only be applied when required by compliance or restrictive policy requirements.<br> If not enabled, the data will be encrypted using platform-managed keys.<br> This is particularly relevant for organizations with related compliance requirements.<br>To implement this, update the 'Effect' parameter in the Security Policy for the applicable scope.<br>",
+    "Severity": "Low",
+    "Remediation": "To enable customer-managed keys on your storage accounts, create an encryption key in your key vault then pass the key identifier to the storage account. For details,  see https://aka.ms/storageencryptionkeys."
+  },
+  {
+    "PolicyId": "1b4d1c4e-934c-4703-944c-27c82c06bebb",
+    "Description": "Enable logs for Microsoft Foundry resources. This enables you to recreate activity trails for investigation purposes, when a security incident occurs or your network is compromised.",
+    "Severity": "Low",
+    "Remediation": "To enable diagnostic logs for Microsoft Foundry resources:<ol><li>In the Azure portal, open Microsoft Foundry.<li>Select the relevant resource.<li>From the left-side bar, under \"Monitoring\", select \"Diagnostic settings\". <li>Click \"+ Add diagnostic setting\".<li>Choose the relevant categories you would like to log.<li>Select one of the destination options to store the diagnostics logs and insert relevant details.<li>Enter a Diagnostic setting name.<li>Click \"Save\".<li>Make sure your diagnostic setting has a Diagnostic Settings Retention Rule for 1 year, or create one (see note below)</ol>Learn more at:<a href=\"https://aka.ms/AI-Search/IPFirewall\" target=\"_blank\">https://aka.ms/AI-Search/IPFirewall</a><br><br>Note:<br>It is recommended to set retention of 1 year for the logs.<br>If you select the storage account option, make sure to set the retention to 1 year via the storage account lifecycle management.<br>Learn more at:<a href=\"https://aka.ms/storage/lifecycle-management\" target=\"_blank\">https://aka.ms/storage/lifecycle-management</a><br>If you select the log analytics option, make sure you set the retention to 1 year via the usage and estimated costs.<br>Learn more at:<a href=\"https://aka.ms/log-analytics/data-retention\" target=\"_blank\">https://aka.ms/log-analytics/data-retention</a>"
+  },
+  {
+    "PolicyId": "2c89a2e5-7285-40fe-afe0-ae8654b92fb2",
+    "Description": "This policy audits any unattached disk without encryption enabled.",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "b0f33259-77d7-4c9e-aac6-3aabcfae693c",
+    "Description": "Possible network Just In Time (JIT) access will be monitored by Azure Security Center as recommendations",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "0a075868-4c26-42ef-914c-5bc007359560",
+    "Description": "Manage your organizational compliance requirements by specifying the maximum amount of time that a certificate can be valid within your key vault.",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "82985f06-dc18-4a48-bc1c-b9f4f0098cfe",
+    "Description": "Restrict pod access to the host network and the allowable host port range in a Kubernetes cluster. Pods created with the hostNetwork attribute enabled will share the node's network space. To avoid compromised container from sniffing network traffic, we recommend not putting your pods on the host network. If you need to expose a container port on the node's network, and using a Kubernetes Service node port does not meet your needs, another possibility is to specify a hostPort for the container in the pod spec.",
+    "Severity": "Medium",
+    "Remediation": "<br>1. Ensure the following are all configured in the security policy parameters: allow host network usage, and min and max host ports.<br>2. From the Unhealthy resources tab, select the cluster. Defender for Cloud lists the pods running containers with host networking violating the configured list.<br>3. Validate the host networking using the hostNetwork and hostPort attributes (when applicable) of the container's spec.<br>4. After making your changes, redeploy the pod with the updated spec."
+  },
+  {
+    "PolicyId": "564feb30-bf6a-4854-b4bb-0d2d2d1e6c66",
+    "Description": "Deploy Azure Web Application Firewall (WAF) in front of public facing web applications for additional inspection of incoming traffic. Web Application Firewall (WAF) provides centralized protection of your web applications from common exploits and vulnerabilities such as SQL injections, Cross-Site Scripting, local and remote file executions. You can also restrict access to your web applications by countries, IP address ranges, and other http(s) parameters via custom rules.",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "1f314764-cb73-4fc9-b863-8eca98ac36e9",
+    "Description": "Provision an Azure AD administrator for your SQL server to enable Azure AD authentication. Azure AD authentication enables simplified permission management and centralized identity management of database users and other Microsoft services.",
+    "Severity": "High",
+    "Remediation": "To provision an Azure AD administrator for SQL server, see <a target='blank' href='https://docs.microsoft.com/azure/sql-database/sql-database-aad-authentication-configure'>Configure and manage Azure Active Directory authentication with SQL Database, Managed Instance, or SQL Data Warehouse</a>"
+  },
+  {
+    "PolicyId": "098fc59e-46c7-4d99-9b16-64990e543d75",
+    "Description": "We recommend limiting pod HostPath volume mounts in your Kubernetes cluster to the configured allowed host paths. If there's a compromise, the container node access from the containers should be restricted.",
+    "Severity": "Medium",
+    "Remediation": "<br>1. Ensure a list of allowed host paths is configured, via the security policy parameter 'Allowed host paths for pod in Kubernetes cluster'.<br>2. From the Unhealthy resources tab, select the cluster. Defender for Cloud lists the pods running pods with hostPath volume violating the configured list.<br>3. Update hostPath and redeploy the pod with the updated spec."
+  },
+  {
+    "PolicyId": "f9be5368-9bf5-4b84-9e0a-7850da98bb46",
+    "Description": "Enable logs and retain them for up to a year. This enables you to recreate activity trails for investigation purposes when a security incident occurs or your network is compromised.",
+    "Severity": "Low",
+    "Remediation": "To enable Stream Analytics diagnostics:<br>1. Go to Stream Analytics and click on your subscription.<br>2. Click <b>Diagnostic settings</b> and then click <b>Turn on diagnostics</b>.<br>3. Select one of the options to store the diagnostics logs and follow the instructions. <br>Note : We recommend setting a retention for the logs. If you select the storage account option , make sure to set the retention to 1 year."
+  },
+  {
+    "PolicyId": "f8d36e2f-389b-4ee4-898d-21aeb69a0f45",
+    "Description": "Enable logs and retain them for up to a year. This enables you to recreate activity trails for investigation purposes when a security incident occurs or your network is compromised.",
+    "Severity": "Low",
+    "Remediation": "To enable Service Bus diagnostics:<br>1. Go to the Service Bus.<br>2. Click <b>Diagnostic settings</b> and then click <b>Turn on diagnostics</b>.<br>3. Select one of the options to store the diagnostics logs and follow the instructions. <br>Note : We recommend setting a retention for the logs. If you select the storage account option , make sure to set the retention to 1 year."
+  },
+  {
+    "PolicyId": "e71308d3-144b-4262-b144-efdc3cc90517",
+    "Description": "Protect your subnet from potential threats by restricting access to it with a Network Security Group (NSG). NSGs contain a list of Access Control List (ACL) rules that allow or deny network traffic to your subnet.",
+    "Severity": "Low",
+    "Remediation": ""
+  },
+  {
+    "PolicyId": "037eea7a-bd0a-46c5-9a66-03aea78705d3",
+    "Description": "By restricting network access, you can ensure that only allowed networks can access the service. This can be achieved by configuring network rules so that only applications from allowed networks can access the Azure AI service.",
+    "Severity": "Medium",
+    "Remediation": "There are different kinds of resources that belong to Microsoft Foundry. Please see instructions below to fix your resource.<br><br><u>Manual remediation for <b>Microsoft Foundry (Cognitive Services) resource types (Azure OpenAI etc):</b></u><ol><li>In the Azure portal, open Microsoft Foundry.<li>Select the relevant resource.<li>From the left-side bar, under \"Resource Management\", select \"Networking\".<li>In \"Firewalls and virtual networks\", select \"Selected Networks and Private Endpoints\" or \"Disabled\".<ol><li>If you enabled the exception under \"Selected Networks and Private Endpoints\", you might want to change the trusted Azure services list. For more information: <a href=\"https://aka.ms/AI/TrustedAzureServices\" target=\"_blank\">https://aka.ms/AI/TrustedAzureServices</a></li></ol><li>Save all changes.</ol>Learn more at: <a href=\"https://aka.ms/AI/VirtualNetworks\" target=\"_blank\">https://aka.ms/AI/VirtualNetworks</a><br><br><u>Manual remediation for <b>AI Search</b>:</u><ol><li>In the Azure portal, open Microsoft Foundry.<li>Select the relevant AI Search resource.<li>From the left-side bar, under \"Settings\", select \"Networking\".<li>In \"Public Access\", select \"Selected Networks\" or \"Disabled\".<li>Save all changes.</ol>Learn more at: <a href=\"https://aka.ms/AI-Search/IPFirewall\" target=\"_blank\">https://aka.ms/AI-Search/IPFirewall</a>"
+  },
+  {
+    "PolicyId": "abfb7388-5bf4-4ad7-ba99-2cd2f41cebb9",
+    "Description": "Microsoft Defender for SQL is a unified package that provides advanced SQL security capabilities. It surfaces and mitigates potential database vulnerabilities, and detects anomalous activities that could indicate a threat to your database. Microsoft Defender for SQL is billed as shown on <a target=\"_blank\" href=\"https://aka.ms/pricing-security-center\">pricing details per region</a>.",
+    "Severity": "High",
+    "Remediation": "To enable Microsoft Defender for SQL on managed SQL servers:<br>1. From Defender for Cloud's <b>Environment settings</b> page, select the relevant subscription.<br>2. In the <b>Defender plans</b> page, set <b>Microsoft Defender for SQL</b> to <b>On</b>.<br>3. Under 'Vulnerability Assessment Settings', configure a storage account for storing vulnerability assessment scan results and set <b>Periodic recurring scans</b> to <b>On</b>.<b>4. Select <b>Save</b>.<br>Note: Microsoft Defender for SQL is billed as shown on <a target=\"_blank\" href=\"https://aka.ms/pricing-security-center\">pricing details per region</a>."
+  },
+  {
+    "PolicyId": "9f061a12-e40d-4183-a00e-171812443373",
+    "Description": "Prevent usage of the default namespace in Kubernetes clusters to protect against unauthorized access for ConfigMap, Pod, Secret, Service, and ServiceAccount resource types. For more information, see https://aka.ms/kubepolicydoc.",
+    "Severity": "Low",
+    "Remediation": "Defender for Cloud lists the components using the default namespace. <br>1. From the unhealthy resources tab, select a cluster.<br>2. Define a namespace for the components.<br>3. After making your changes, redeploy the components with the updated namespace. For more information, see https://kubernetes.io/docs/tasks/administer-cluster/namespaces/#creating-a-new-namespace"
+  }
+]

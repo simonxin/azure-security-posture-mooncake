@@ -1,0 +1,40 @@
+{
+  "properties": {
+    "description": "Placeholder: Original BuiltIn policy 'Azure Defender for Azure SQL Database servers should be enabled' was Category=SecurityCenter and will be deleted after MDC retirement. This policy is Disabled by default.",
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "equals": "Microsoft.Resources/subscriptions",
+            "field": "type"
+          },
+          {
+            "value": "false",
+            "equals": "true"
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    },
+    "policyType": "Custom",
+    "displayName": "CSPM [N/A] - Azure Defender for Azure SQL Database servers should be enabled",
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "description": "This policy is a placeholder (Not Applicable after MDC retirement)",
+          "displayName": "Effect"
+        },
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Disabled"
+      }
+    },
+    "mode": "All"
+  },
+  "name": "cspm-na-7fe3b40f-802b-4cdd-8bd4-fd799c948cc2"
+}

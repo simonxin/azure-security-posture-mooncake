@@ -1,0 +1,45 @@
+{
+  "properties": {
+    "description": "[MDC Replacement] SQL vulnerability assessment scans your database for security vulnerabilities on SQL servers running on machines.\n\nTag dependency: MDC_SQL_servers_on_machines_should_have_vulnerabili_status\nRequires companion automation to update tag value.",
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Compute/virtualMachines"
+          },
+          {
+            "anyOf": [
+              {
+                "field": "tags['MDC_SQL_servers_on_machines_should_have_vulnerabili_status']",
+                "exists": "false"
+              },
+              {
+                "field": "tags['MDC_SQL_servers_on_machines_should_have_vulnerabili_status']",
+                "notEquals": "Healthy"
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    },
+    "policyType": "Custom",
+    "displayName": "CSPM - SQL servers on machines should have vulnerability findings resolved",
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      }
+    },
+    "mode": "Indexed"
+  },
+  "name": "cspm-6ba6d016-e7c3-4842-b8f2-4992ebc0d72d"
+}

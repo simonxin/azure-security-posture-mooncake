@@ -1,0 +1,40 @@
+{
+  "properties": {
+    "description": "Placeholder: Original BuiltIn policy 'Microsoft Defender for Containers should be enabled' was Category=SecurityCenter and will be deleted after MDC retirement. This policy is Disabled by default.",
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "equals": "Microsoft.Resources/subscriptions",
+            "field": "type"
+          },
+          {
+            "value": "false",
+            "equals": "true"
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    },
+    "policyType": "Custom",
+    "displayName": "CSPM [N/A] - Microsoft Defender for Containers should be enabled",
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "description": "This policy is a placeholder (Not Applicable after MDC retirement)",
+          "displayName": "Effect"
+        },
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Disabled"
+      }
+    },
+    "mode": "All"
+  },
+  "name": "cspm-na-1c988dd6-ade4-430f-a608-2a3e5b0a6d38"
+}

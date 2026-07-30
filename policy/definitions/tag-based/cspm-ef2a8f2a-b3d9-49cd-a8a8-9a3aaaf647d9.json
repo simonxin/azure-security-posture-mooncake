@@ -1,0 +1,48 @@
+{
+  "properties": {
+    "description": "[MDC Replacement] Audit Azure SQL servers which do not have vulnerability assessment properly configured. Vulnerability assessment can discover, track, and help you remediate potential database vulnerabilities.\n\nOriginal Assessment GUID: 82e20e14-edc5-4373-bfc4-f13121257c37\nTag dependency: MDC_Vulnerability_assessment_should_be_enabled_on_your_status\nRequires companion automation to update tag value.",
+    "policyRule": {
+      "then": {
+        "effect": "[parameters('effect')]"
+      },
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Sql/servers"
+          },
+          {
+            "anyOf": [
+              {
+                "field": "tags['MDC_Vulnerability_assessment_should_be_enabled_on_your_status']",
+                "exists": "false"
+              },
+              {
+                "field": "tags['MDC_Vulnerability_assessment_should_be_enabled_on_your_status']",
+                "notEquals": "Healthy"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "policyType": "Custom",
+    "displayName": "CSPM - Vulnerability assessment should be enabled on your SQL servers",
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Enable or disable the execution of the policy"
+        },
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      }
+    },
+    "mode": "Indexed"
+  },
+  "name": "cspm-ef2a8f2a-b3d9-49cd-a8a8-9a3aaaf647d9"
+}

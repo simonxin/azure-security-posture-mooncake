@@ -1,0 +1,48 @@
+{
+  "properties": {
+    "description": "[MDC Replacement] Audit each SQL Managed Instance which doesn't have vulnerability assessment properly configured. Vulnerability assessment can discover, track, and help you remediate potential database vulnerabilities.\n\nOriginal Assessment GUID: 82e20e14-edc5-4373-bfc4-f13121257c37\nTag dependency: MDC_Vulnerability_assessment_should_be_enabled_on_SQL__status\nRequires companion automation to update tag value.",
+    "policyRule": {
+      "then": {
+        "effect": "[parameters('effect')]"
+      },
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Sql/managedInstances"
+          },
+          {
+            "anyOf": [
+              {
+                "field": "tags['MDC_Vulnerability_assessment_should_be_enabled_on_SQL__status']",
+                "exists": "false"
+              },
+              {
+                "field": "tags['MDC_Vulnerability_assessment_should_be_enabled_on_SQL__status']",
+                "notEquals": "Healthy"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "policyType": "Custom",
+    "displayName": "CSPM - Vulnerability assessment should be enabled on SQL Managed Instance",
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Enable or disable the execution of the policy"
+        },
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      }
+    },
+    "mode": "Indexed"
+  },
+  "name": "cspm-1b7aa243-30e4-4c9e-bca8-d0d3022b634a"
+}

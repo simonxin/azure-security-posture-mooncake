@@ -1,0 +1,48 @@
+{
+  "properties": {
+    "description": "[MDC Replacement] Deprecated accounts with owner permissions should be removed from your subscription.  Deprecated accounts are accounts that have been blocked from signing in.\n\nOriginal Assessment GUID: 050ac097-3dda-4d24-ab6d-82568e7a50cf\nTag dependency: MDC_Blocked_accounts_with_owner_permissions_on_Azure_r_status\nRequires companion automation to update tag value.",
+    "policyRule": {
+      "then": {
+        "effect": "[parameters('effect')]"
+      },
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Resources/subscriptions"
+          },
+          {
+            "anyOf": [
+              {
+                "field": "tags['MDC_Blocked_accounts_with_owner_permissions_on_Azure_r_status']",
+                "exists": "false"
+              },
+              {
+                "field": "tags['MDC_Blocked_accounts_with_owner_permissions_on_Azure_r_status']",
+                "notEquals": "Healthy"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "policyType": "Custom",
+    "displayName": "CSPM - Blocked accounts with owner permissions on Azure resources should be removed",
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Enable or disable the execution of the policy"
+        },
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      }
+    },
+    "mode": "All"
+  },
+  "name": "cspm-0cfea604-3201-4e14-88fc-fae4c427a6c5"
+}

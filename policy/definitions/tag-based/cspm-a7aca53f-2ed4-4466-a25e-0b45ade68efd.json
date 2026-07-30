@@ -1,0 +1,48 @@
+{
+  "properties": {
+    "description": "[MDC Replacement] DDoS protection should be enabled for all virtual networks with a subnet that is part of an application gateway with a public IP.\n\nOriginal Assessment GUID: e3de1cc0-f4dd-3b34-e496-8b5381ba2d70\nTag dependency: MDC_Azure_DDoS_Protection_should_be_enabled_status\nRequires companion automation to update tag value.",
+    "policyRule": {
+      "then": {
+        "effect": "[parameters('effect')]"
+      },
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "microsoft.network/virtualNetworks"
+          },
+          {
+            "anyOf": [
+              {
+                "field": "tags['MDC_Azure_DDoS_Protection_should_be_enabled_status']",
+                "exists": "false"
+              },
+              {
+                "field": "tags['MDC_Azure_DDoS_Protection_should_be_enabled_status']",
+                "notEquals": "Healthy"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "policyType": "Custom",
+    "displayName": "CSPM - Azure DDoS Protection should be enabled",
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Enable or disable the execution of the policy"
+        },
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      }
+    },
+    "mode": "All"
+  },
+  "name": "cspm-a7aca53f-2ed4-4466-a25e-0b45ade68efd"
+}

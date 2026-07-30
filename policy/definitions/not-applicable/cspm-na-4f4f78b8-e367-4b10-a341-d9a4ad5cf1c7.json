@@ -1,0 +1,40 @@
+{
+  "properties": {
+    "description": "Placeholder: Original BuiltIn policy 'Subscriptions should have a contact email address for security issues' was Category=SecurityCenter and will be deleted after MDC retirement. This policy is Disabled by default.",
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "equals": "Microsoft.Resources/subscriptions",
+            "field": "type"
+          },
+          {
+            "value": "false",
+            "equals": "true"
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    },
+    "policyType": "Custom",
+    "displayName": "CSPM [N/A] - Subscriptions should have a contact email address for security issues",
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "description": "This policy is a placeholder (Not Applicable after MDC retirement)",
+          "displayName": "Effect"
+        },
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Disabled"
+      }
+    },
+    "mode": "All"
+  },
+  "name": "cspm-na-4f4f78b8-e367-4b10-a341-d9a4ad5cf1c7"
+}

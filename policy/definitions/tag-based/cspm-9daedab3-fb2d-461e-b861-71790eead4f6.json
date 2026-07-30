@@ -1,0 +1,45 @@
+{
+  "properties": {
+    "description": "[MDC Replacement] Identifies virtual machines with overly permissive NSG rules. All inbound traffic from Any source should be restricted.\n\nTag dependency: MDC_All_network_ports_should_be_restricted_on_NSG_status\nRequires companion automation to update tag value.",
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Compute/virtualMachines"
+          },
+          {
+            "anyOf": [
+              {
+                "field": "tags['MDC_All_network_ports_should_be_restricted_on_NSG_status']",
+                "exists": "false"
+              },
+              {
+                "field": "tags['MDC_All_network_ports_should_be_restricted_on_NSG_status']",
+                "notEquals": "Healthy"
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    },
+    "policyType": "Custom",
+    "displayName": "CSPM - All network ports should be restricted on network security groups associated to your virtual machine",
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      }
+    },
+    "mode": "Indexed"
+  },
+  "name": "cspm-9daedab3-fb2d-461e-b861-71790eead4f6"
+}

@@ -1,0 +1,8 @@
+policyresources
+| where type == 'microsoft.policyinsights/policystates'
+| where properties.policySetDefinitionName == '1f3afdf9-d0c9-4c3d-847f-89da613e70a8'
+| where tostring(properties.complianceState) == 'NonCompliant'
+| where tostring(properties.policyDefinitionName) == '{SelectedPolicy}'
+| project ResourceId = tostring(properties.resourceId), ResourceType = tostring(properties.resourceType), ResourceGroup = tostring(properties.resourceGroup), subscriptionId
+| distinct ResourceId, ResourceType, ResourceGroup, subscriptionId
+| order by ResourceType asc, ResourceId asc

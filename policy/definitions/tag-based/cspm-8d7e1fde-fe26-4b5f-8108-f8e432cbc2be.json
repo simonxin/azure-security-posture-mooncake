@@ -1,0 +1,48 @@
+{
+  "properties": {
+    "description": "[MDC Replacement] Deprecated accounts should be removed from your subscriptions.  Deprecated accounts are accounts that have been blocked from signing in.\n\nOriginal Assessment GUID: 1ff0b4c9-ed56-4de6-be9c-d7ab39645926\nTag dependency: MDC_Blocked_accounts_with_read_and_write_permissions_o_status\nRequires companion automation to update tag value.",
+    "policyRule": {
+      "then": {
+        "effect": "[parameters('effect')]"
+      },
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Resources/subscriptions"
+          },
+          {
+            "anyOf": [
+              {
+                "field": "tags['MDC_Blocked_accounts_with_read_and_write_permissions_o_status']",
+                "exists": "false"
+              },
+              {
+                "field": "tags['MDC_Blocked_accounts_with_read_and_write_permissions_o_status']",
+                "notEquals": "Healthy"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "policyType": "Custom",
+    "displayName": "CSPM - Blocked accounts with read and write permissions on Azure resources should be removed",
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Enable or disable the execution of the policy"
+        },
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      }
+    },
+    "mode": "All"
+  },
+  "name": "cspm-8d7e1fde-fe26-4b5f-8108-f8e432cbc2be"
+}

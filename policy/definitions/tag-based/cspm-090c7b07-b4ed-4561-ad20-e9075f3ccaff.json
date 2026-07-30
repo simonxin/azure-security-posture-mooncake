@@ -1,0 +1,48 @@
+{
+  "properties": {
+    "description": "[MDC Replacement] Container image vulnerability assessment scans your registry for commonly known vulnerabilities (CVEs) and provides a detailed vulnerability report for each image. Resolving vulnerabilities can greatly improve your security posture, ensuring images are safe to use prior to deployment.\n\nOriginal Assessment GUID: c0b7cfc6-3172-465a-b378-53c7ff2cc0d5\nTag dependency: MDC_Azure_registry_container_images_should_have_vulner_status\nRequires companion automation to update tag value.",
+    "policyRule": {
+      "then": {
+        "effect": "[parameters('effect')]"
+      },
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.ContainerRegistry/registries"
+          },
+          {
+            "anyOf": [
+              {
+                "field": "tags['MDC_Azure_registry_container_images_should_have_vulner_status']",
+                "exists": "false"
+              },
+              {
+                "field": "tags['MDC_Azure_registry_container_images_should_have_vulner_status']",
+                "notEquals": "Healthy"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "policyType": "Custom",
+    "displayName": "CSPM - Azure registry container images should have vulnerabilities resolved",
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Enable or disable the execution of the policy"
+        },
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      }
+    },
+    "mode": "Indexed"
+  },
+  "name": "cspm-090c7b07-b4ed-4561-ad20-e9075f3ccaff"
+}

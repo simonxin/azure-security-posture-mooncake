@@ -1,0 +1,48 @@
+{
+  "properties": {
+    "description": "[MDC Replacement] Your machines are missing system, security, and critical updates. Software updates often include critical patches to security holes. Such holes are frequently exploited in malware attacks so it's vital to keep your software updated. To install all outstanding patches and secure your machines, follow the remediation steps.\n\nOriginal Assessment GUID: e1145ab1-eb4f-43d8-911b-36ddf771d13f\nTag dependency: MDC_System_updates_should_be_installed_on_your_machine_status\nRequires companion automa...",
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Compute/virtualMachines"
+          },
+          {
+            "anyOf": [
+              {
+                "field": "tags['MDC_System_updates_should_be_installed_on_your_machine_status']",
+                "exists": "false"
+              },
+              {
+                "field": "tags['MDC_System_updates_should_be_installed_on_your_machine_status']",
+                "notEquals": "Healthy"
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    },
+    "policyType": "Custom",
+    "displayName": "CSPM - System updates should be installed on your machines (powered by Update Center)",
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Enable or disable the policy"
+        },
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      }
+    },
+    "mode": "Indexed"
+  },
+  "name": "cspm-f85bf3e0-d513-442e-89c3-1784ad63382b"
+}

@@ -1,0 +1,48 @@
+{
+  "properties": {
+    "description": "[MDC Replacement] Container image vulnerability assessment scans your registry for commonly known vulnerabilities (CVEs) and provides a detailed vulnerability report for each image. This recommendation provides visibility to vulnerable images currently running in your Kubernetes clusters. Remediating vulnerabilities in container images that are currently running is key to improving your security posture, significantly reducing the attack surface for your containerized workloads.\n\nOriginal Assessment GUID...",
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.ContainerService/managedClusters"
+          },
+          {
+            "anyOf": [
+              {
+                "field": "tags['MDC_Azure_running_container_images_should_have_vulnera_status']",
+                "exists": "false"
+              },
+              {
+                "field": "tags['MDC_Azure_running_container_images_should_have_vulnera_status']",
+                "notEquals": "Healthy"
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    },
+    "policyType": "Custom",
+    "displayName": "CSPM - Azure running container images should have vulnerabilities resolved",
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Enable or disable the policy"
+        },
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      }
+    },
+    "mode": "Indexed"
+  },
+  "name": "cspm-17f4b1cc-c55c-4d94-b1f9-2978f6ac2957"
+}

@@ -1,0 +1,45 @@
+{
+  "properties": {
+    "description": "[MDC Replacement] Enabling IP forwarding on a VM NIC allows the machine to receive/send traffic addressed to other destinations.\n\nTag dependency: MDC_IP_Forwarding_on_your_virtual_machine_should_be_status\nRequires companion automation to update tag value.",
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Network/networkInterfaces"
+          },
+          {
+            "anyOf": [
+              {
+                "field": "tags['MDC_IP_Forwarding_on_your_virtual_machine_should_be_status']",
+                "exists": "false"
+              },
+              {
+                "field": "tags['MDC_IP_Forwarding_on_your_virtual_machine_should_be_status']",
+                "notEquals": "Healthy"
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    },
+    "policyType": "Custom",
+    "displayName": "CSPM - IP Forwarding on your virtual machine should be disabled",
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      }
+    },
+    "mode": "Indexed"
+  },
+  "name": "cspm-bd352bd5-2853-4985-bf0d-73806b4a5744"
+}

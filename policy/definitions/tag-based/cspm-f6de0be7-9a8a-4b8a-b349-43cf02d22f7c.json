@@ -1,0 +1,45 @@
+{
+  "properties": {
+    "description": "[MDC Replacement] Protect your internet-facing virtual machines from potential threats by restricting access with NSGs.\n\nTag dependency: MDC_Internet_facing_virtual_machines_should_be_prot_status\nRequires companion automation to update tag value.",
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Compute/virtualMachines"
+          },
+          {
+            "anyOf": [
+              {
+                "field": "tags['MDC_Internet_facing_virtual_machines_should_be_prot_status']",
+                "exists": "false"
+              },
+              {
+                "field": "tags['MDC_Internet_facing_virtual_machines_should_be_prot_status']",
+                "notEquals": "Healthy"
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    },
+    "policyType": "Custom",
+    "displayName": "CSPM - Internet-facing virtual machines should be protected with network security groups",
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      }
+    },
+    "mode": "Indexed"
+  },
+  "name": "cspm-f6de0be7-9a8a-4b8a-b349-43cf02d22f7c"
+}

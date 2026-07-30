@@ -1,0 +1,40 @@
+policyresources
+| where type == 'microsoft.policyinsights/policystates'
+| where properties.policySetDefinitionName == '1f3afdf9-d0c9-4c3d-847f-89da613e70a8'
+| mv-expand groupName = properties.policyDefinitionGroupNames to typeof(string)
+| where groupName startswith 'azure_security_benchmark'
+| extend asbControl = extract('v3\\.0_([a-z]+-[0-9]+)', 1, groupName)
+| extend ControlName = case(
+    asbControl in ('ns-2','ns-3','ns-4','ns-6'), 'Restrict unauthorized network access',
+    asbControl == 'ns-1', 'Secure management ports',
+    asbControl == 'ns-5', 'Protect applications against DDoS attacks',
+    asbControl in ('dp-2','dp-3','dp-4','dp-5','dp-8'), 'Encrypt data in transit',
+    asbControl in ('im-1','im-2','im-3','im-4','pa-1','pa-2','pa-3','pa-4','pa-5','pa-6','pa-7'), 'Manage access and permissions',
+    asbControl in ('pv-1','pv-2','pv-3'), 'Remediate vulnerabilities',
+    asbControl in ('pv-4','pv-5','pv-6','pv-7','am-2','am-3'), 'Remediate security configurations',
+    asbControl in ('lt-1','lt-2','lt-3','lt-4','lt-5','lt-6','lt-7'), 'Enable auditing and logging',
+    asbControl in ('es-1','es-2','es-3'), 'Enable enhanced security features',
+    asbControl in ('ds-1','ds-2','ds-3','ds-4','ds-5','ds-6','ds-7'), 'Apply system updates',
+    asbControl in ('gs-1','gs-2','gs-3','gs-4','gs-5','gs-6','gs-7','gs-8','ir-1','ir-2','ir-3','ir-4','ir-5','ir-6','br-1','br-2','br-3','br-4','am-1'), 'Implement security best practices',
+    'Other')
+| where ControlName != 'Other'
+| extend MaxScore = case(
+    ControlName == 'Remediate vulnerabilities', 6.0,
+    ControlName == 'Encrypt data in transit', 4.0,
+    ControlName == 'Manage access and permissions', 4.0,
+    ControlName == 'Restrict unauthorized network access', 4.0,
+    ControlName == 'Remediate security configurations', 4.0,
+    ControlName == 'Protect applications against DDoS attacks', 2.0,
+    ControlName == 'Enable auditing and logging', 1.0,
+    0.0)
+| extend resourceId = tostring(properties.resourceId)
+| extend isNonCompliant = iff(tostring(properties.complianceState) == 'NonCompliant', 1, 0)
+| summarize maxNonCompliant = max(isNonCompliant) by resourceId, ControlName, MaxScore
+| summarize Healthy = countif(maxNonCompliant == 0), Unhealthy = countif(maxNonCompliant == 1) by ControlName, MaxScore
+| extend Total = Healthy + Unhealthy
+| extend CurrentScore = iff(Total > 0, round(MaxScore * todouble(Healthy) / todouble(Total), 2), 0.0)
+| extend Status = iff(MaxScore == 0, iff(Unhealthy > 0, 'Unhealthy', 'Completed'), iff(Unhealthy > 0, 'Unhealthy', 'Healthy'))
+| extend UnhealthyResources = strcat(Unhealthy, ' of ', Total, ' resources')
+| extend PotentialIncrease = iff(MaxScore > 0, strcat('+', tostring(round((MaxScore - CurrentScore) / 25.0 * 100, 0)), '%'), 'Not scored')
+| project ControlName, MaxScore, CurrentScore, PotentialIncrease, Status, UnhealthyResources, Healthy, Unhealthy
+| order by MaxScore desc, CurrentScore asc

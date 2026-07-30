@@ -1,0 +1,48 @@
+{
+  "properties": {
+    "description": "[MDC Replacement - Bastion] MDC JIT retired. Alternative: check if VM's VNet has Azure Bastion deployed.\nLogic: VM NIC -> Subnet -> VNet -> check AzureBastionSubnet + Bastion Host exists.\nBastion present = Healthy, absent = Unhealthy.\nOriginal GUID: 805651bc-6ecd-4c73-9b55-97a19d0582d0\nTag: MDC_Management_ports_of_virtual_machines_should_be_pro_status\nRequires Runbook to check Bastion and update tag.",
+    "policyRule": {
+      "then": {
+        "effect": "[parameters('effect')]"
+      },
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Compute/virtualMachines"
+          },
+          {
+            "anyOf": [
+              {
+                "exists": "false",
+                "field": "tags['MDC_Management_ports_of_virtual_machines_should_be_pro_status']"
+              },
+              {
+                "field": "tags['MDC_Management_ports_of_virtual_machines_should_be_pro_status']",
+                "notEquals": "Healthy"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "policyType": "Custom",
+    "displayName": "CSPM - Management ports of VMs should be protected with Azure Bastion (replaces JIT)",
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Enable or disable the execution of the policy"
+        },
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      }
+    },
+    "mode": "All"
+  },
+  "name": "cspm-b0f33259-77d7-4c9e-aac6-3aabcfae693c"
+}

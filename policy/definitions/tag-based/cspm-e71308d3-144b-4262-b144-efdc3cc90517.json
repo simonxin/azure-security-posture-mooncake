@@ -1,0 +1,48 @@
+{
+  "properties": {
+    "description": "[MDC Replacement] Protect your subnet from potential threats by restricting access to it with a Network Security Group (NSG). NSGs contain a list of Access Control List (ACL) rules that allow or deny network traffic to your subnet.\n\nOriginal Assessment GUID: eade5b56-eefd-444f-95c8-23f29e5d93cb\nTag dependency: MDC_Subnets_should_be_associated_with_a_Network_Securi_status\nRequires companion automation to update tag value.",
+    "policyRule": {
+      "then": {
+        "effect": "[parameters('effect')]"
+      },
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Network/virtualNetworks/subnets"
+          },
+          {
+            "anyOf": [
+              {
+                "field": "tags['MDC_Subnets_should_be_associated_with_a_Network_Securi_status']",
+                "exists": "false"
+              },
+              {
+                "field": "tags['MDC_Subnets_should_be_associated_with_a_Network_Securi_status']",
+                "notEquals": "Healthy"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "policyType": "Custom",
+    "displayName": "CSPM - Subnets should be associated with a Network Security Group",
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Enable or disable the execution of the policy"
+        },
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      }
+    },
+    "mode": "All"
+  },
+  "name": "cspm-e71308d3-144b-4262-b144-efdc3cc90517"
+}

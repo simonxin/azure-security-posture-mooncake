@@ -1,0 +1,48 @@
+{
+  "properties": {
+    "description": "[MDC Replacement] It is recommended to designate more than one subscription owner in order to have administrator access redundancy.\n\nOriginal Assessment GUID: 2c79b4af-f830-b61e-92b9-63dfa30f16e4\nTag dependency: MDC_There_should_be_more_than_one_owner_assigned_to_yo_status\nRequires companion automation to update tag value.",
+    "policyRule": {
+      "then": {
+        "effect": "[parameters('effect')]"
+      },
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Resources/subscriptions"
+          },
+          {
+            "anyOf": [
+              {
+                "field": "tags['MDC_There_should_be_more_than_one_owner_assigned_to_yo_status']",
+                "exists": "false"
+              },
+              {
+                "field": "tags['MDC_There_should_be_more_than_one_owner_assigned_to_yo_status']",
+                "notEquals": "Healthy"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "policyType": "Custom",
+    "displayName": "CSPM - There should be more than one owner assigned to your subscription",
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Enable or disable the execution of the policy"
+        },
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      }
+    },
+    "mode": "All"
+  },
+  "name": "cspm-09024ccc-0c5f-475e-9457-b7c0d9ed487b"
+}

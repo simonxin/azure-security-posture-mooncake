@@ -1,0 +1,45 @@
+{
+  "properties": {
+    "description": "[MDC Replacement] Monitor vulnerability assessment scan results and recommendations for how to remediate database vulnerabilities.\n\nTag dependency: MDC_SQL_databases_should_have_vulnerability_finding_status\nRequires companion automation to update tag value.",
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Sql/servers/databases"
+          },
+          {
+            "anyOf": [
+              {
+                "field": "tags['MDC_SQL_databases_should_have_vulnerability_finding_status']",
+                "exists": "false"
+              },
+              {
+                "field": "tags['MDC_SQL_databases_should_have_vulnerability_finding_status']",
+                "notEquals": "Healthy"
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    },
+    "policyType": "Custom",
+    "displayName": "CSPM - SQL databases should have vulnerability findings resolved",
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      }
+    },
+    "mode": "Indexed"
+  },
+  "name": "cspm-feedbf84-6b99-488c-acc2-71c829aa5ffc"
+}
