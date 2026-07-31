@@ -2,6 +2,13 @@
 
 A comprehensive Cloud Security Posture Management (CSPM) solution for Azure China (21Vianet), built on Azure-native services to provide continuous security compliance monitoring and reporting.
 
+## Screenshots
+
+### Secure Score & Controls Overview
+![Secure Score Overview](docs/images/secure-score-overview.png)
+
+### Recommendations & Affected Resources
+![Recommendations Drilldown](docs/images/recommendations-drilldown.png)
 ## Background
 
 Microsoft Defender for Cloud (MDC) in Azure China (21Vianet) is scheduled for retirement on **2026-08-18**. This project provides a replacement solution for MDC's security posture management capabilities using Azure-native services that will continue to operate after MDC retirement.
